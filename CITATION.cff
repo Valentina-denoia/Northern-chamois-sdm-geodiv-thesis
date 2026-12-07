@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis and this repository."
+title: "The Predictive Value of Multiscale Terrain Roughness in Species Distribution Models of Northern Chamois (Rupicapra rupicapra) across the European Alps - analysis code"
+type: software
+authors:
+  - family-names: "De Noia"
+    given-names: "Valentina"
+    affiliation: "University of Bologna"
+date-released: 2026-12-07
+version: "1.0.0"
+keywords:
+  - species distribution modelling
+  - geodiversity
+  - topographic roughness
+  - Rupicapra rupicapra
+  - European Alps
+  - spatial cross-validation
+references:
+  - type: thesis
+    title: "The Predictive Value of Multiscale Terrain Roughness in Species Distribution Models of Northern Chamois (Rupicapra rupicapra) across the European Alps"
+    authors:
+      - family-names: "De Noia"
+        given-names: "Valentina"
+    institution:
+      name: "University of Bologna"
+    thesis-type: "MSc thesis"
+    year: 2026
