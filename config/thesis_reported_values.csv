@@ -247,7 +247,7 @@ B2.10,Results 3.4,k-index with k = 20,0.963,gam_k20_sensitivity.csv,scenario=='C
 B2.11,Results 3.4,p-value with k = 20,0.200,gam_k20_sensitivity.csv,scenario=='C_3km',p_value_k20
 B2.12,Results 3.4,AUC with k = 10,0.68024,gam_k20_sensitivity.csv,scenario=='C_3km',auc_original
 B2.13,Results 3.4,AUC with k = 20,0.68027,gam_k20_sensitivity.csv,scenario=='C_3km',auc_k20
-B2.14,Results 3.4,Mean absolute prediction change with k = 20,0.00015,gam_k20_sensitivity.csv,scenario=='C_3km',mean_abs_prediction_difference
+B2.14,Results 3.4,Mean absolute prediction change with k = 20,0.00014,gam_k20_sensitivity.csv,scenario=='C_3km',mean_abs_prediction_difference
 B2.15,Results 3.4,Worst concurvity of tree cover (C),0.870,gam_concurvity_scenario_C_worst.csv,term=='s(TreeCover_pct)',max_worst
 B2.16,Results 3.4,Worst concurvity of elevation (C),0.857,gam_concurvity_scenario_C_worst.csv,term=='s(Elevation_m)',max_worst
 B2.17,Results 3.4,Worst concurvity of slope (C),0.781,gam_concurvity_scenario_C_worst.csv,term=='s(Slope_deg)',max_worst
