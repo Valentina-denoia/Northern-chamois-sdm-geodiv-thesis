@@ -1,4 +1,4 @@
-# northern-chamois-sdm
+# Northern Chamois SDM and geodiv project
 
 **The Predictive Value of Multiscale Terrain Roughness in Species Distribution
 Models of Northern Chamois (*Rupicapra rupicapra*) across the European Alps.**
