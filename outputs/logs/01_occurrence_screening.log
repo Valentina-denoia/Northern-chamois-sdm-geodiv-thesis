@@ -1,0 +1,35 @@
+﻿[01:45:25] STAGE 01_occurrences - GBIF occurrence screening
+[01:45:26]   PASS      records in the GBIF download
+[01:45:28]   PASS      Table 1: screened
+[01:45:28]   PASS      Table 1: in_domain
+[01:45:28]   PASS      Table 1: retained
+[01:45:28]   PASS      Table 1: presence_cells
+[01:45:28]   PASS      Table 1: stable_cells
+[01:45:28]   PASS      retained record identifiers equal archived records
+[01:45:28]   PASS      presence cell identifiers equal archived cells
+[01:45:28]   PASS      representative record per cell equals archived choice
+[01:45:28]   PASS      stable cells equal archived stable cells
+[01:45:28]   PASS      records with hasGeospatialIssues = TRUE among the 24,254 in-domain records
+[01:45:28]   PASS      records flagged COUNTRY_COORDINATE_MISMATCH that also have hasGeospatialIssues
+[01:45:28]   PASS      records identified as R. r. cartusiana
+[01:45:28]   PASS      cells with R. r. cartusiana records
+[01:45:28]   PASS      human observations
+[01:45:28]   PASS      preserved specimens
+[01:45:28]   PASS      Table C.9 country counts equal archived table
+[01:45:29]   PASS      records in the largest dataset
+[01:45:29]   PASS      cells of the largest dataset
+[01:45:29]   PASS      contributing datasets
+[01:45:29]   PASS      occupied 25-km units
+[01:45:29]   PASS      share of presence cells in the ten most occupied 25-km units
+[01:45:32]   PASS      250-m threshold: records and cells
+[01:45:32]   PASS      1000-m threshold: records and cells
+[01:45:32] STAGE 01_occurrences finished in 0.1 min: 24 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:550
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 

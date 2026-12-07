@@ -1,0 +1,25 @@
+﻿[03:14:52] STAGE 16_figures - Thesis figures 4-11
+[03:14:59]   PASS      figure written: figure_4_occurrence_cells.png
+[03:15:06]   PASS      figure written: figure_5_roughness_sq.png
+[03:15:09]   PASS      figure written: figure_6_spatial_folds.png
+[03:15:10]   PASS      figure written: figure_7_paired_delta_auc.png
+Rscript.exe : `height` was translated to `width`.
+In riga:1 car:370
++ ... amois-sdm'; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (`height` was translated to `width`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[03:15:10]   PASS      figure written: figure_8_permutation_importance.png
+[03:15:11]   PASS      figure written: figure_9_marginal_responses.png
+[03:15:24]   PASS      figure written: figure_10_prediction_maps_A_C.png
+[03:15:27]   PASS      figure written: figure_11_rf_between_fold_variability.png
+[03:15:27] STAGE 16_figures finished in 0.6 min: 8 checks, 0 failed
+Warning messages:
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'ggplot2' was built under R version 4.5.3 
+4: package 'sf' was built under R version 4.5.3 
+5: package 'patchwork' was built under R version 4.5.3 
+6: `geom_errorbarh()` was deprecated in ggplot2 4.0.0.
+ℹ Please use the `orientation` argument of `geom_errorbar()` instead. 

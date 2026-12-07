@@ -1,0 +1,21 @@
+﻿[03:17:16] STAGE 06_gam_diagnostics - GAM diagnostics
+[03:19:01]   PASS      smooth terms checked
+[03:19:01]   PASS      EDF equal archived values
+[03:19:01]   PASS      k-index equal archived values
+[03:19:01]   PASS      randomisation p-values equal archived values
+[03:19:01]   PASS      smooths flagged for review
+[03:19:01]   PASS      concurvity equals archived values
+[03:21:09]   PASS      k = 20 EDF equal archived values
+[03:21:09]   PASS      k = 20 deviance explained equals archived values
+[03:21:09]   PASS      scenario C fold 2: AUC original and k = 20
+[03:21:09] STAGE 06_gam_diagnostics finished in 3.9 min: 9 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:370
++ ... amois-sdm'; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 

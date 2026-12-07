@@ -1,0 +1,9 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+16_figures,figure written: figure_4_occurrence_cells.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_5_roughness_sq.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_6_spatial_folds.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_7_paired_delta_auc.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_8_permutation_importance.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_9_marginal_responses.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_10_prediction_maps_A_C.png,TRUE,TRUE,0,0,PASS,"",""
+16_figures,figure written: figure_11_rf_between_fold_variability.png,TRUE,TRUE,0,0,PASS,"",""

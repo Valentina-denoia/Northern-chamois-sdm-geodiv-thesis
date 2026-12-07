@@ -1,0 +1,254 @@
+id,thesis_location,description,reported,table,filter,column
+T1.1,Table 1,GBIF download,379264,table_1_occurrence_filtering.csv,processing_stage=='GBIF download',retained
+T1.2,Table 1,Initial screening,25006,table_1_occurrence_filtering.csv,processing_stage=='Initial screening',retained
+T1.3,Table 1,Geographical screening,24254,table_1_occurrence_filtering.csv,processing_stage=='Geographical screening',retained
+T1.4,Table 1,Country-coordinate mismatch removed,24251,table_1_occurrence_filtering.csv,processing_stage=='Geographical quality control',retained
+T1.5,Table 1,Occupied 1-km cells,2705,table_1_occurrence_filtering.csv,processing_stage=='Spatial aggregation',retained
+S2.1,Section 2.2,Records at 250-m uncertainty,24038,uncertainty_threshold_sensitivity.csv,max_uncertainty_m==250,retained_records
+S2.2,Section 2.2,Cells at 250-m uncertainty,2551,uncertainty_threshold_sensitivity.csv,max_uncertainty_m==250,presence_cells
+S2.3,Section 2.2,Records at 1000-m uncertainty,37204,uncertainty_threshold_sensitivity.csv,max_uncertainty_m==1000,retained_records
+S2.4,Section 2.2,Cells at 1000-m uncertainty,3056,uncertainty_threshold_sensitivity.csv,max_uncertainty_m==1000,presence_cells
+C9.1,Table C.9,France records,21387,table_C9_gbif_countries.csv,countryCode=='FR',n_records
+C9.2,Table C.9,France share of records (%),88.19,table_C9_gbif_countries.csv,countryCode=='FR',records_pct
+C9.3,Table C.9,France cells,1056,table_C9_gbif_countries.csv,countryCode=='FR',n_cells_with_records
+C9.4,Table C.9,France datasets,90,table_C9_gbif_countries.csv,countryCode=='FR',n_datasets
+C9.5,Table C.9,Austria records,1366,table_C9_gbif_countries.csv,countryCode=='AT',n_records
+C9.6,Table C.9,Italy records,760,table_C9_gbif_countries.csv,countryCode=='IT',n_records
+C9.7,Table C.9,Switzerland records,391,table_C9_gbif_countries.csv,countryCode=='CH',n_records
+C9.8,Table C.9,Germany records,286,table_C9_gbif_countries.csv,countryCode=='DE',n_records
+C9.9,Table C.9,Slovenia records,55,table_C9_gbif_countries.csv,countryCode=='SI',n_records
+C9.10,Table C.9,Liechtenstein records,6,table_C9_gbif_countries.csv,countryCode=='LI',n_records
+R1.1,Results 3.1,Spearman rho Sq 3 km - slope,0.735,collinearity_spearman_C_model_data.csv,predictor=='Sq_detrended_3km',Slope_deg
+R1.2,Results 3.1,Spearman rho elevation - slope,0.597,collinearity_spearman_C_model_data.csv,predictor=='Elevation_m',Slope_deg
+R1.3,Results 3.1,Spearman rho elevation - Sq 3 km,0.585,collinearity_spearman_C_model_data.csv,predictor=='Elevation_m',Sq_detrended_3km
+R1.4,Results 3.1,Spearman rho tree cover - bare/sparse,-0.618,collinearity_spearman_C_model_data.csv,predictor=='TreeCover_pct',BareSparse_pct
+R1.5,Results 3.1,Maximum VIF 12705 observations baseline,3.185,collinearity_vif.csv,"sample=='12,705 modelling observations' & configuration=='A_Baseline'",max_vif
+R1.6,Results 3.1,Maximum VIF 12705 observations scenario C,3.201,collinearity_vif.csv,"sample=='12,705 modelling observations' & configuration=='C_3km'",max_vif
+R1.7,Results 3.1,Maximum VIF 10000 grid cells baseline,3.302,collinearity_vif.csv,"sample=='10,000 grid cells' & configuration=='A_Baseline'",max_vif
+R1.8,Results 3.1,Maximum VIF 10000 grid cells scenario C,3.316,collinearity_vif.csv,"sample=='10,000 grid cells' & configuration=='C_3km'",max_vif
+R1.9,Results 3.1,Exploratory maximum VIF with undetrended 1-km Sq,9.356,collinearity_vif.csv,configuration=='Baseline + Sq 1 km not detrended',max_vif
+R1.10,Results 3.1,Exploratory VIF of undetrended 1-km Sq,7.647,collinearity_vif.csv,configuration=='Baseline + Sq 1 km not detrended',Sq_original_1km
+R1.11,Results 3.1,Exploratory maximum VIF with detrended 1-km Sq,3.351,collinearity_vif.csv,configuration=='Baseline + Sq 1 km detrended',max_vif
+R1.12,Results 3.1,Exploratory VIF of detrended 1-km Sq,2.396,collinearity_vif.csv,configuration=='Baseline + Sq 1 km detrended',Sq_detrended_1km
+M2.1,Section 2.3,VIF of elevation with BIO5 and BIO6,18.1,collinearity_temperature_vif.csv,predictor=='Elevation_m',vif
+M2.2,Section 2.3,VIF of BIO5,24.5,collinearity_temperature_vif.csv,predictor=='BIO5_C',vif
+M2.3,Section 2.3,VIF of BIO6,13.6,collinearity_temperature_vif.csv,predictor=='BIO6_C',vif
+T5.1,Table 5,GLM A mean AUC,0.7128,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='A_Baseline',mean_auc
+T5.2,Table 5,GLM A SD,0.0644,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='A_Baseline',sd_auc
+T5.3,Table 5,GLM B mean AUC,0.7184,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='B_1km',mean_auc
+T5.4,Table 5,GLM B SD,0.0639,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='B_1km',sd_auc
+T5.5,Table 5,GLM C mean AUC,0.7235,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='C_3km',mean_auc
+T5.6,Table 5,GLM C SD,0.0627,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='C_3km',sd_auc
+T5.7,Table 5,GLM D mean AUC,0.7183,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='D_5km',mean_auc
+T5.8,Table 5,GLM D SD,0.0647,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='D_5km',sd_auc
+T5.9,Table 5,GLM E mean AUC,0.7129,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='E_9km',mean_auc
+T5.10,Table 5,GLM E SD,0.0647,table_5_auc_summary.csv,algorithm=='GLM' & scenario=='E_9km',sd_auc
+T5.11,Table 5,GAM A mean AUC,0.7302,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='A_Baseline',mean_auc
+T5.12,Table 5,GAM A SD,0.0528,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='A_Baseline',sd_auc
+T5.13,Table 5,GAM B mean AUC,0.7358,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='B_1km',mean_auc
+T5.14,Table 5,GAM B SD,0.0526,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='B_1km',sd_auc
+T5.15,Table 5,GAM C mean AUC,0.7388,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='C_3km',mean_auc
+T5.16,Table 5,GAM C SD,0.0518,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='C_3km',sd_auc
+T5.17,Table 5,GAM D mean AUC,0.7336,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='D_5km',mean_auc
+T5.18,Table 5,GAM D SD,0.0534,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='D_5km',sd_auc
+T5.19,Table 5,GAM E mean AUC,0.7288,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='E_9km',mean_auc
+T5.20,Table 5,GAM E SD,0.0537,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='E_9km',sd_auc
+T5.21,Table 5,RF A mean AUC,0.7108,table_5_auc_summary.csv,algorithm=='RF' & scenario=='A_Baseline',mean_auc
+T5.22,Table 5,RF A SD,0.0464,table_5_auc_summary.csv,algorithm=='RF' & scenario=='A_Baseline',sd_auc
+T5.23,Table 5,RF B mean AUC,0.7220,table_5_auc_summary.csv,algorithm=='RF' & scenario=='B_1km',mean_auc
+T5.24,Table 5,RF B SD,0.0480,table_5_auc_summary.csv,algorithm=='RF' & scenario=='B_1km',sd_auc
+T5.25,Table 5,RF C mean AUC,0.7231,table_5_auc_summary.csv,algorithm=='RF' & scenario=='C_3km',mean_auc
+T5.26,Table 5,RF C SD,0.0448,table_5_auc_summary.csv,algorithm=='RF' & scenario=='C_3km',sd_auc
+T5.27,Table 5,RF D mean AUC,0.7190,table_5_auc_summary.csv,algorithm=='RF' & scenario=='D_5km',mean_auc
+T5.28,Table 5,RF D SD,0.0446,table_5_auc_summary.csv,algorithm=='RF' & scenario=='D_5km',sd_auc
+T5.29,Table 5,RF E mean AUC,0.7146,table_5_auc_summary.csv,algorithm=='RF' & scenario=='E_9km',mean_auc
+T5.30,Table 5,RF E SD,0.0447,table_5_auc_summary.csv,algorithm=='RF' & scenario=='E_9km',sd_auc
+C2.1,Table 5 / Table C.2,GLM B - A mean delta AUC,0.0056,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='B_1km',mean_delta
+C2.2,Table 5 / Table C.2,GLM C - A mean delta AUC,0.0108,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='C_3km',mean_delta
+C2.3,Table 5 / Table C.2,GLM D - A mean delta AUC,0.0055,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='D_5km',mean_delta
+C2.4,Table 5 / Table C.2,GLM E - A mean delta AUC,0.0001,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='E_9km',mean_delta
+C2.5,Table 5 / Table C.2,GAM B - A mean delta AUC,0.0056,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='B_1km',mean_delta
+C2.6,Table 5 / Table C.2,GAM C - A mean delta AUC,0.0086,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='C_3km',mean_delta
+C2.7,Table 5 / Table C.2,GAM D - A mean delta AUC,0.0035,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='D_5km',mean_delta
+C2.8,Table 5 / Table C.2,GAM E - A mean delta AUC,-0.0014,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='E_9km',mean_delta
+C2.9,Table 5 / Table C.2,RF B - A mean delta AUC,0.0112,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='B_1km',mean_delta
+C2.10,Table 5 / Table C.2,RF C - A mean delta AUC,0.0122,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='C_3km',mean_delta
+C2.11,Table 5 / Table C.2,RF D - A mean delta AUC,0.0082,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='D_5km',mean_delta
+C2.12,Table 5 / Table C.2,RF E - A mean delta AUC,0.0038,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='E_9km',mean_delta
+C2.13,Table 5 / Table C.2,GLM D positive folds,4,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='D_5km',positive_folds
+C2.14,Table 5 / Table C.2,GLM E positive folds,4,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='E_9km',positive_folds
+C2.15,Table 5 / Table C.2,GAM D positive folds,4,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='D_5km',positive_folds
+C2.16,Table 5 / Table C.2,GAM E positive folds,2,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='E_9km',positive_folds
+C2.17,Table 5 / Table C.2,RF D positive folds,4,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='D_5km',positive_folds
+C2.18,Table 5 / Table C.2,RF E positive folds,4,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='E_9km',positive_folds
+C2.19,Results 3.2,GLM C - A SD,0.0050,table_C2_paired_delta_auc.csv,algorithm=='GLM' & scenario=='C_3km',sd_delta
+C2.20,Results 3.2,GAM C - A SD,0.0026,table_C2_paired_delta_auc.csv,algorithm=='GAM' & scenario=='C_3km',sd_delta
+C2.21,Results 3.2,RF C - A SD,0.0059,table_C2_paired_delta_auc.csv,algorithm=='RF' & scenario=='C_3km',sd_delta
+C3.1,Table C.3,GLM mean CBI A,0.5950,table_C3_paired_delta_cbi.csv,algorithm=='GLM',mean_cbi_A
+C3.2,Table C.3,GLM mean CBI C,0.8030,table_C3_paired_delta_cbi.csv,algorithm=='GLM',mean_cbi_C
+C3.3,Table C.3,GAM mean CBI A,0.9532,table_C3_paired_delta_cbi.csv,algorithm=='GAM',mean_cbi_A
+C3.4,Table C.3,GAM mean CBI C,0.9508,table_C3_paired_delta_cbi.csv,algorithm=='GAM',mean_cbi_C
+C3.5,Table C.3,RF mean CBI A,0.8898,table_C3_paired_delta_cbi.csv,algorithm=='RF',mean_cbi_A
+C3.6,Table C.3,RF mean CBI C,0.9420,table_C3_paired_delta_cbi.csv,algorithm=='RF',mean_cbi_C
+C3.7,Table C.3,GLM delta CBI,0.2080,table_C3_paired_delta_cbi.csv,algorithm=='GLM',mean_delta_cbi
+C3.8,Table C.3,GLM delta CBI SD,0.2558,table_C3_paired_delta_cbi.csv,algorithm=='GLM',sd_delta_cbi
+C3.9,Table C.3,GAM delta CBI,-0.0024,table_C3_paired_delta_cbi.csv,algorithm=='GAM',mean_delta_cbi
+C3.10,Table C.3,GAM delta CBI SD,0.0377,table_C3_paired_delta_cbi.csv,algorithm=='GAM',sd_delta_cbi
+C3.11,Table C.3,RF delta CBI,0.0522,table_C3_paired_delta_cbi.csv,algorithm=='RF',mean_delta_cbi
+C3.12,Table C.3,RF delta CBI SD,0.0367,table_C3_paired_delta_cbi.csv,algorithm=='RF',sd_delta_cbi
+C3.13,Results 3.2,GAM scenario B mean CBI,0.9708,table_5_auc_summary.csv,algorithm=='GAM' & scenario=='B_1km',mean_cbi
+T6.1,Table 6,Stable GLM mean AUC A,0.7295,table_6_stable_presences.csv,algorithm=='GLM',mean_auc_A
+T6.2,Table 6,Stable GLM mean AUC C,0.7383,table_6_stable_presences.csv,algorithm=='GLM',mean_auc_C
+T6.3,Table 6,Stable GLM delta AUC,0.0088,table_6_stable_presences.csv,algorithm=='GLM',mean_delta_auc
+T6.4,Table 6,Stable GLM delta SD,0.0073,table_6_stable_presences.csv,algorithm=='GLM',sd_delta_auc
+T6.5,Table 6,Stable GLM positive folds,4,table_6_stable_presences.csv,algorithm=='GLM',positive_folds
+T6.6,Table 6,Stable GAM mean AUC A,0.7437,table_6_stable_presences.csv,algorithm=='GAM',mean_auc_A
+T6.7,Table 6,Stable GAM mean AUC C,0.7510,table_6_stable_presences.csv,algorithm=='GAM',mean_auc_C
+T6.8,Table 6,Stable GAM delta AUC,0.0073,table_6_stable_presences.csv,algorithm=='GAM',mean_delta_auc
+T6.9,Table 6,Stable GAM delta SD,0.0049,table_6_stable_presences.csv,algorithm=='GAM',sd_delta_auc
+T6.10,Table 6,Stable RF mean AUC A,0.7199,table_6_stable_presences.csv,algorithm=='RF',mean_auc_A
+T6.11,Table 6,Stable RF mean AUC C,0.7334,table_6_stable_presences.csv,algorithm=='RF',mean_auc_C
+T6.12,Table 6,Stable RF delta AUC,0.0135,table_6_stable_presences.csv,algorithm=='RF',mean_delta_auc
+T6.13,Table 6,Stable RF delta SD,0.0098,table_6_stable_presences.csv,algorithm=='RF',sd_delta_auc
+T6.14,Table 6,Buffer GLM mean AUC A,0.7120,table_6_buffer_10km.csv,algorithm=='GLM',mean_auc_A
+T6.15,Table 6,Buffer GLM mean AUC C,0.7226,table_6_buffer_10km.csv,algorithm=='GLM',mean_auc_C
+T6.16,Table 6,Buffer GLM delta AUC,0.0106,table_6_buffer_10km.csv,algorithm=='GLM',mean_delta_auc
+T6.17,Table 6,Buffer GLM delta SD,0.0053,table_6_buffer_10km.csv,algorithm=='GLM',sd_delta_auc
+T6.18,Table 6,Buffer GAM mean AUC A,0.7263,table_6_buffer_10km.csv,algorithm=='GAM',mean_auc_A
+T6.19,Table 6,Buffer GAM mean AUC C,0.7344,table_6_buffer_10km.csv,algorithm=='GAM',mean_auc_C
+T6.20,Table 6,Buffer GAM delta AUC,0.0082,table_6_buffer_10km.csv,algorithm=='GAM',mean_delta_auc
+T6.21,Table 6,Buffer GAM delta SD,0.0027,table_6_buffer_10km.csv,algorithm=='GAM',sd_delta_auc
+R3.1,Results 3.3,Mean training rows removed by the 10-km exclusion,842.6,buffer_10km_training_removals.csv,TRUE,mean(n_removed)
+R3.2,Results 3.3,Mean share of training rows removed (%),8.38,buffer_10km_training_removals.csv,TRUE,mean(removed_pct)
+R3.3,Results 3.3,Minimum rows removed,659,buffer_10km_training_removals.csv,TRUE,min(n_removed)
+R3.4,Results 3.3,Maximum rows removed,1040,buffer_10km_training_removals.csv,TRUE,max(n_removed)
+R3.5,Results 3.3,Presences within 10 km of a training presence,820,cv_distance_totals.csv,TRUE,within_10km_n
+R3.6,Results 3.3,Share within 10 km (%),30.31,cv_distance_totals.csv,TRUE,within_10km_pct
+R3.7,Table C.4,Presences within 5 km of a training presence,357,cv_distance_totals.csv,TRUE,within_5km_n
+R3.8,Table C.4,Share within 5 km (%),13.20,cv_distance_totals.csv,TRUE,within_5km_pct
+C4.1,Table C.4,Fold 1 median distance (km),22.47,table_C4_cv_distances_novelty.csv,fold==1,median_km
+C4.2,Table C.4,Fold 2 median distance (km),13.34,table_C4_cv_distances_novelty.csv,fold==2,median_km
+C4.3,Table C.4,Fold 3 median distance (km),16.55,table_C4_cv_distances_novelty.csv,fold==3,median_km
+C4.4,Table C.4,Fold 4 median distance (km),16.34,table_C4_cv_distances_novelty.csv,fold==4,median_km
+C4.5,Table C.4,Fold 5 median distance (km),17.90,table_C4_cv_distances_novelty.csv,fold==5,median_km
+C4.6,Results 3.3,Fold 1 within 10 km (%),20.13,table_C4_cv_distances_novelty.csv,fold==1,within_10km_pct
+C4.7,Results 3.3,Fold 2 within 10 km (%),39.11,table_C4_cv_distances_novelty.csv,fold==2,within_10km_pct
+C4.8,Table C.4,Fold 1 novel environments MESS (%),3.4,table_C4_cv_distances_novelty.csv,fold==1,pct_novel
+C4.9,Table C.4,Fold 2 novel environments MESS (%),1.4,table_C4_cv_distances_novelty.csv,fold==2,pct_novel
+C4.10,Table C.4,Fold 3 novel environments MESS (%),0.5,table_C4_cv_distances_novelty.csv,fold==3,pct_novel
+C4.11,Table C.4,Fold 4 novel environments MESS (%),0.4,table_C4_cv_distances_novelty.csv,fold==4,pct_novel
+C4.12,Table C.4,Fold 5 novel environments MESS (%),0.2,table_C4_cv_distances_novelty.csv,fold==5,pct_novel
+T7.1,Table 7,GLM C - RAW,0.00994,table_7_topographic_controls.csv,algorithm=='GLM',mean_delta_c_raw
+T7.2,Table 7,GLM C - RAW SD,0.00318,table_7_topographic_controls.csv,algorithm=='GLM',sd_delta_c_raw
+T7.3,Table 7,GAM C - RAW,0.00798,table_7_topographic_controls.csv,algorithm=='GAM',mean_delta_c_raw
+T7.4,Table 7,GAM C - RAW SD,0.00256,table_7_topographic_controls.csv,algorithm=='GAM',sd_delta_c_raw
+T7.5,Table 7,RF C - RAW,0.00835,table_7_topographic_controls.csv,algorithm=='RF',mean_delta_c_raw
+T7.6,Table 7,RF C - RAW SD,0.00775,table_7_topographic_controls.csv,algorithm=='RF',sd_delta_c_raw
+T7.7,Table 7,GLM C - SLOPE,0.00876,table_7_topographic_controls.csv,algorithm=='GLM',mean_delta_c_slope
+T7.8,Table 7,GLM C - SLOPE SD,0.00788,table_7_topographic_controls.csv,algorithm=='GLM',sd_delta_c_slope
+T7.9,Table 7,GAM C - SLOPE,0.00742,table_7_topographic_controls.csv,algorithm=='GAM',mean_delta_c_slope
+T7.10,Table 7,GAM C - SLOPE SD,0.00285,table_7_topographic_controls.csv,algorithm=='GAM',sd_delta_c_slope
+T7.11,Table 7,RF C - SLOPE,0.00494,table_7_topographic_controls.csv,algorithm=='RF',mean_delta_c_slope
+T7.12,Table 7,RF C - SLOPE SD,0.00613,table_7_topographic_controls.csv,algorithm=='RF',sd_delta_c_slope
+T7.13,Table 7,RF C - SLOPE positive folds,3,table_7_topographic_controls.csv,algorithm=='RF',positive_c_slope
+C5.1,Table C.5,GLM mean AUC RAW,0.713601,table_C5_topographic_controls_mean_auc.csv,algorithm=='GLM',mean_auc_RAW
+C5.2,Table C.5,GAM mean AUC RAW,0.730831,table_C5_topographic_controls_mean_auc.csv,algorithm=='GAM',mean_auc_RAW
+C5.3,Table C.5,RF mean AUC RAW,0.714732,table_C5_topographic_controls_mean_auc.csv,algorithm=='RF',mean_auc_RAW
+C5.4,Table C.5,GLM mean AUC SLOPE,0.714784,table_C5_topographic_controls_mean_auc.csv,algorithm=='GLM',mean_auc_SLOPE
+C5.5,Table C.5,GAM mean AUC SLOPE,0.731391,table_C5_topographic_controls_mean_auc.csv,algorithm=='GAM',mean_auc_SLOPE
+C5.6,Table C.5,RF mean AUC SLOPE,0.718136,table_C5_topographic_controls_mean_auc.csv,algorithm=='RF',mean_auc_SLOPE
+R4.1,Results 3.1,Mean detrended Sq 3 km (m),126.15,topographic_descriptors_summary.csv,descriptor=='Sq_detrended_3km',mean
+R4.2,Results 3.1,Mean undetrended dispersion 3 km (m),202.81,topographic_descriptors_summary.csv,descriptor=='Sq_undetrended_3km',mean
+R4.3,Results 3.1,Mean neighbourhood slope 3 km (degrees),20.39,topographic_descriptors_summary.csv,descriptor=='Slope_mean_3km',mean
+C7.1,Table C.7,GLM mean delta AUC across background replicates,0.009575,table_C7_background_replicates.csv,algorithm=='GLM',mean_delta_auc
+C7.2,Table C.7,GLM SD between replicates,0.000950,table_C7_background_replicates.csv,algorithm=='GLM',sd_between_replicates
+C7.3,Table C.7,GLM minimum replicate,0.007996,table_C7_background_replicates.csv,algorithm=='GLM',min_replicate
+C7.4,Table C.7,GLM maximum replicate,0.010468,table_C7_background_replicates.csv,algorithm=='GLM',max_replicate
+C7.5,Table C.7,GAM mean delta AUC across background replicates,0.007050,table_C7_background_replicates.csv,algorithm=='GAM',mean_delta_auc
+C7.6,Table C.7,GAM SD between replicates,0.000783,table_C7_background_replicates.csv,algorithm=='GAM',sd_between_replicates
+C7.7,Table C.7,RF mean delta AUC across background replicates,0.013585,table_C7_background_replicates.csv,algorithm=='RF',mean_delta_auc
+C7.8,Table C.7,RF SD between replicates,0.002174,table_C7_background_replicates.csv,algorithm=='RF',sd_between_replicates
+C7.9,Table C.7,RF maximum replicate,0.016696,table_C7_background_replicates.csv,algorithm=='RF',max_replicate
+C8.1,Table C.8,GLM 70-km delta AUC,0.01120,table_C8_spatial_partitions.csv,algorithm=='GLM' & experiment=='BLOCK_070km',mean_delta_auc
+C8.2,Table C.8,GLM 100-km delta AUC,0.01077,table_C8_spatial_partitions.csv,algorithm=='GLM' & experiment=='BLOCK_100km',mean_delta_auc
+C8.3,Table C.8,GLM 120-km delta AUC,0.01029,table_C8_spatial_partitions.csv,algorithm=='GLM' & experiment=='BLOCK_120km',mean_delta_auc
+C8.4,Table C.8,GAM 70-km delta AUC,0.00877,table_C8_spatial_partitions.csv,algorithm=='GAM' & experiment=='BLOCK_070km',mean_delta_auc
+C8.5,Table C.8,GAM 100-km delta AUC,0.00863,table_C8_spatial_partitions.csv,algorithm=='GAM' & experiment=='BLOCK_100km',mean_delta_auc
+C8.6,Table C.8,GAM 120-km delta AUC,0.00808,table_C8_spatial_partitions.csv,algorithm=='GAM' & experiment=='BLOCK_120km',mean_delta_auc
+C8.7,Table C.8,RF 70-km delta AUC,0.01275,table_C8_spatial_partitions.csv,algorithm=='RF' & experiment=='BLOCK_070km',mean_delta_auc
+C8.8,Table C.8,RF 100-km delta AUC,0.01224,table_C8_spatial_partitions.csv,algorithm=='RF' & experiment=='BLOCK_100km',mean_delta_auc
+C8.9,Table C.8,RF 120-km delta AUC,0.01336,table_C8_spatial_partitions.csv,algorithm=='RF' & experiment=='BLOCK_120km',mean_delta_auc
+C8.10,Table C.8,Positive fold comparisons (of 45),40,table_C8_spatial_partitions.csv,TRUE,sum(positive_folds)
+F8.1,Figure 8,GLM tree cover importance,0.1020,figure_8_importance_summary.csv,algorithm=='GLM' & predictor=='TreeCover_pct',mean_importance
+F8.2,Figure 8,GLM tree cover SD,0.0377,figure_8_importance_summary.csv,algorithm=='GLM' & predictor=='TreeCover_pct',sd_between_folds
+F8.3,Figure 8,GAM tree cover importance,0.1458,figure_8_importance_summary.csv,algorithm=='GAM' & predictor=='TreeCover_pct',mean_importance
+F8.4,Figure 8,GAM tree cover SD,0.0472,figure_8_importance_summary.csv,algorithm=='GAM' & predictor=='TreeCover_pct',sd_between_folds
+F8.5,Figure 8,RF tree cover importance,0.0595,figure_8_importance_summary.csv,algorithm=='RF' & predictor=='TreeCover_pct',mean_importance
+F8.6,Figure 8,RF tree cover SD,0.0127,figure_8_importance_summary.csv,algorithm=='RF' & predictor=='TreeCover_pct',sd_between_folds
+F8.7,Figure 8,GLM Sq 3 km importance,0.0603,figure_8_importance_summary.csv,algorithm=='GLM' & predictor=='Sq_detrended_3km',mean_importance
+F8.8,Figure 8,GLM Sq 3 km SD,0.0143,figure_8_importance_summary.csv,algorithm=='GLM' & predictor=='Sq_detrended_3km',sd_between_folds
+F8.9,Figure 8,GAM Sq 3 km importance,0.0575,figure_8_importance_summary.csv,algorithm=='GAM' & predictor=='Sq_detrended_3km',mean_importance
+F8.10,Figure 8,GAM Sq 3 km SD,0.0161,figure_8_importance_summary.csv,algorithm=='GAM' & predictor=='Sq_detrended_3km',sd_between_folds
+F8.11,Figure 8,RF Sq 3 km importance,0.0388,figure_8_importance_summary.csv,algorithm=='RF' & predictor=='Sq_detrended_3km',mean_importance
+F8.12,Figure 8,RF Sq 3 km SD,0.0047,figure_8_importance_summary.csv,algorithm=='RF' & predictor=='Sq_detrended_3km',sd_between_folds
+F8.13,Figure 8,GLM rank of Sq 3 km,2,figure_8_importance_summary.csv,algorithm=='GLM' & predictor=='Sq_detrended_3km',rank
+F8.14,Figure 8,GAM rank of Sq 3 km,2,figure_8_importance_summary.csv,algorithm=='GAM' & predictor=='Sq_detrended_3km',rank
+F8.15,Results 3.4,GLM grouped slope + Sq importance,0.1159,permutation_importance_grouped_summary.csv,algorithm=='GLM',mean_importance
+F8.16,Results 3.4,GLM grouped SD,0.0329,permutation_importance_grouped_summary.csv,algorithm=='GLM',sd_between_folds
+F8.17,Results 3.4,GAM grouped slope + Sq importance,0.0870,permutation_importance_grouped_summary.csv,algorithm=='GAM',mean_importance
+F8.18,Results 3.4,GAM grouped SD,0.0273,permutation_importance_grouped_summary.csv,algorithm=='GAM',sd_between_folds
+F8.19,Results 3.4,RF grouped slope + Sq importance,0.0777,permutation_importance_grouped_summary.csv,algorithm=='RF',mean_importance
+F8.20,Results 3.4,RF grouped SD,0.0125,permutation_importance_grouped_summary.csv,algorithm=='RF',sd_between_folds
+F9.1,Figure 9,GLM score at the 5th percentile,0.1160,figure_9_marginal_endpoints.csv,algorithm=='GLM',first
+F9.2,Figure 9,GLM score at the 95th percentile,0.3299,figure_9_marginal_endpoints.csv,algorithm=='GLM',last
+F9.3,Figure 9,GAM score at the 5th percentile,0.0740,figure_9_marginal_endpoints.csv,algorithm=='GAM',first
+F9.4,Figure 9,GAM score at the 95th percentile,0.3018,figure_9_marginal_endpoints.csv,algorithm=='GAM',last
+F9.5,Figure 9,RF score at the 5th percentile,0.2233,figure_9_marginal_endpoints.csv,algorithm=='RF',first
+F9.6,Figure 9,RF minimum score,0.1863,figure_9_marginal_endpoints.csv,algorithm=='RF',minimum
+F9.7,Figure 9,Sq 3 km at the RF minimum (m),72.42,figure_9_marginal_endpoints.csv,algorithm=='RF',at_minimum
+F9.8,Figure 9,RF score at the 95th percentile,0.3140,figure_9_marginal_endpoints.csv,algorithm=='RF',last
+T8.1,Table 8,GLM mean signed difference C - A,-0.0021,table_8_map_differences.csv,algorithm=='GLM',mean_delta
+T8.2,Table 8,GLM mean absolute difference,0.0299,table_8_map_differences.csv,algorithm=='GLM',mean_absolute_delta
+T8.3,Table 8,GLM cells with |C - A| > 0.05 (%),17.7,table_8_map_differences.csv,algorithm=='GLM',100 * share_absolute_delta_gt_005
+T8.4,Table 8,GAM mean signed difference C - A,-0.0015,table_8_map_differences.csv,algorithm=='GAM',mean_delta
+T8.5,Table 8,GAM mean absolute difference,0.0280,table_8_map_differences.csv,algorithm=='GAM',mean_absolute_delta
+T8.6,Table 8,GAM cells with |C - A| > 0.05 (%),15.4,table_8_map_differences.csv,algorithm=='GAM',100 * share_absolute_delta_gt_005
+T8.7,Table 8,RF mean signed difference C - A,-0.0008,table_8_map_differences.csv,algorithm=='RF',mean_delta
+T8.8,Table 8,RF mean absolute difference,0.0414,table_8_map_differences.csv,algorithm=='RF',mean_absolute_delta
+T8.9,Table 8,RF cells with |C - A| > 0.05 (%),29.5,table_8_map_differences.csv,algorithm=='RF',100 * share_absolute_delta_gt_005
+F10.1,Figure 10 caption,Colour limit of the difference panels,0.173,figure_10_colour_scale.csv,TRUE,limit
+F10.2,Figure 10 caption,Share of values beyond the limit (%),1.0,figure_10_colour_scale.csv,TRUE,100 * values_beyond_limit / finite_values
+F11.1,Results 3.5,Mean RF between-fold SD,0.0368,rf_between_fold_sd_global.csv,TRUE,mean_sd
+F11.2,Results 3.5,Median RF between-fold SD,0.0309,rf_between_fold_sd_global.csv,TRUE,median_sd
+F11.3,Results 3.5,95th percentile of RF SD,0.0874,rf_between_fold_sd_global.csv,TRUE,p95_sd
+F11.4,Results 3.5,Maximum RF SD,0.2810,rf_between_fold_sd_global.csv,TRUE,max_sd
+F11.5,Results 3.5,Cells with RF SD > 0.10 (%),3.2,rf_between_fold_sd_global.csv,TRUE,sd_gt_010_pct
+F11.6,Results 3.5,Mean SD where mean score < 0.2,0.0238,rf_between_fold_sd_groups.csv,group=='<0.2',mean_sd
+F11.7,Results 3.5,Mean SD where mean score 0.4-0.6,0.0646,rf_between_fold_sd_groups.csv,group=='0.4-0.6',mean_sd
+F11.8,Results 3.5,Mean SD where mean score 0.6-0.8,0.0790,rf_between_fold_sd_groups.csv,group=='0.6-0.8',mean_sd
+F11.9,Results 3.5,Mean SD below 1000 m,0.0226,rf_between_fold_sd_groups.csv,group=='<1000 m',mean_sd
+F11.10,Results 3.5,Mean SD 1000-2000 m,0.0413,rf_between_fold_sd_groups.csv,group=='1000-2000 m',mean_sd
+F11.11,Results 3.5,Mean SD above 2000 m,0.0584,rf_between_fold_sd_groups.csv,group=='>2000 m',mean_sd
+F11.12,Results 3.5,High-SD cells above 2000 m (%),15.0,rf_between_fold_sd_groups.csv,group=='>2000 m',high_sd_pct
+F11.13,Results 3.5,High-SD cells below 1000 m (%),1.0,rf_between_fold_sd_groups.csv,group=='<1000 m',high_sd_pct
+F11.14,Results 3.5,Fold 2 held-out AUC,0.6718,rf_between_fold_departures.csv,fold==2,held_out_auc
+F11.15,Results 3.5,Fold 2 mean absolute departure,0.0254,rf_between_fold_departures.csv,fold==2,mean_absolute_departure
+F11.16,Results 3.5,Fold 5 mean absolute departure,0.0303,rf_between_fold_departures.csv,fold==5,mean_absolute_departure
+B2.1,Appendix B.2,Smooth terms checked,170,gam_k_check.csv,TRUE,length(term)
+B2.2,Appendix B.2,Smooths flagged (k-index < 1 and p < 0.05),11,gam_k_check.csv,TRUE,sum(flagged)
+B2.3,Results 3.4,k-index of tree cover (C; fold 1),0.944,gam_k_check.csv,scenario=='C_3km' & fold==1 & term=='s(TreeCover_pct)',k_index
+B2.4,Results 3.4,p-value of tree cover (C; fold 1),0.015,gam_k_check.csv,scenario=='C_3km' & fold==1 & term=='s(TreeCover_pct)',p_value
+B2.5,Results 3.4,k-index of elevation (C; fold 2),0.961,gam_k_check.csv,scenario=='C_3km' & fold==2 & term=='s(Elevation_m)',k_index
+B2.6,Results 3.4,p-value of elevation (C; fold 2),0.035,gam_k_check.csv,scenario=='C_3km' & fold==2 & term=='s(Elevation_m)',p_value
+B2.7,Results 3.4,k-index of Sq 3 km (C; fold 2),0.944,gam_k_check.csv,scenario=='C_3km' & fold==2 & term=='s(Sq_detrended_3km)',k_index
+B2.8,Results 3.4,EDF of Sq 3 km with k = 10,4.719,gam_k20_sensitivity.csv,scenario=='C_3km',edf_original
+B2.9,Results 3.4,EDF of Sq 3 km with k = 20,4.886,gam_k20_sensitivity.csv,scenario=='C_3km',edf_k20
+B2.10,Results 3.4,k-index with k = 20,0.963,gam_k20_sensitivity.csv,scenario=='C_3km',k_index_k20
+B2.11,Results 3.4,p-value with k = 20,0.200,gam_k20_sensitivity.csv,scenario=='C_3km',p_value_k20
+B2.12,Results 3.4,AUC with k = 10,0.68024,gam_k20_sensitivity.csv,scenario=='C_3km',auc_original
+B2.13,Results 3.4,AUC with k = 20,0.68027,gam_k20_sensitivity.csv,scenario=='C_3km',auc_k20
+B2.14,Results 3.4,Mean absolute prediction change with k = 20,0.00015,gam_k20_sensitivity.csv,scenario=='C_3km',mean_abs_prediction_difference
+B2.15,Results 3.4,Worst concurvity of tree cover (C),0.870,gam_concurvity_scenario_C_worst.csv,term=='s(TreeCover_pct)',max_worst
+B2.16,Results 3.4,Worst concurvity of elevation (C),0.857,gam_concurvity_scenario_C_worst.csv,term=='s(Elevation_m)',max_worst
+B2.17,Results 3.4,Worst concurvity of slope (C),0.781,gam_concurvity_scenario_C_worst.csv,term=='s(Slope_deg)',max_worst
+B2.18,Results 3.4,Worst concurvity of Sq 3 km (C),0.731,gam_concurvity_scenario_C_worst.csv,term=='s(Sq_detrended_3km)',max_worst

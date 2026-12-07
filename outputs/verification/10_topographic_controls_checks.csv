@@ -1,0 +1,16 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+10_topographic_controls,RAW 3 km equals archived raster,0,0.00000000000005684341886,0.000000000000056843418860808,0.000001,PASS,"",""
+10_topographic_controls,1-km block means of the 100-m slope equal the archived block layer (degrees),0,0.000002136230471,0.00000213623047073952,0.00001,PASS,"",differences of order 1e-6 degrees reflect single-precision storage
+10_topographic_controls,SLOPE 3 km equals archived raster,0,0,0,0.000001,PASS,"",""
+10_topographic_controls,"100-m slope from the current DEM file versus archived 100-m slope (maximum, degrees)",0,35.30684662,35.3068466186523,0.0001,DIFFERENT,"",the archived 100-m DEM file was rewritten on 22 November 2026
+10_topographic_controls,"RAW values at the 12,705 cells equal archived dataset",0,0,0,0.000001,PASS,"",""
+10_topographic_controls,"SLOPE values at the 12,705 cells equal archived dataset",0,0,0,0.000001,PASS,"",""
+10_topographic_controls,RAW is never smaller than detrended Sq,0,0,0,0,PASS,"",""
+10_topographic_controls,"means of Sq, RAW and SLOPE",126.15; 202.81;  20.39,126.15; 202.81;  20.39,0,0.005,PASS,"",""
+10_topographic_controls,"medians of Sq, RAW and SLOPE",125.19; 203.67;  21.91,125.19; 203.67;  21.91,0,0.005,PASS,"",""
+10_topographic_controls,"Spearman rho RAW-Sq, RAW-slope, SLOPE3-slope",0.712; 0.803; 0.887,0.712; 0.803; 0.887,0,0.0005,PASS,"",""
+10_topographic_controls,"direct mean slope equals SLOPE raster (maximum, degrees)",0,0.0000006068746252,0.000000606874625219689,0.00001,PASS,"",""
+10_topographic_controls,"direct RAW on the current DEM file equals RAW raster (maximum, m)",0,0.1326478422,0.132647842155194,0.000001,DIFFERENT,"",thesis value 4.21e-11 m was obtained before the DEM file was rewritten
+10_topographic_controls,models evaluated,30,30,0,0,PASS,"",""
+10_topographic_controls,RAW AUC equals archived AUC,0,5.551115123e-16,5.55111512312578e-16,0.0000000001,PASS,"",""
+10_topographic_controls,SLOPE AUC equals archived AUC,0,5.551115123e-16,5.55111512312578e-16,0.0000000001,PASS,"",""

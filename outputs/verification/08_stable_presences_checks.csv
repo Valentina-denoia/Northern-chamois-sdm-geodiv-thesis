@@ -1,0 +1,6 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+08_stable_presences,stable presences,1880,1880,0,0,PASS,"",""
+08_stable_presences,background cells,10000,10000,0,0,PASS,"",""
+08_stable_presences,models evaluated,30,30,0,0,PASS,"",""
+08_stable_presences,AUC from archived models equals archived AUC,0,5.551115123e-16,5.55111512312578e-16,0.0000000001,PASS,"",""
+08_stable_presences,GLM fold 3 delta AUC (the non-positive fold),-0.0012,-0.0012,0,0.000000001,PASS,"",""

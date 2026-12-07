@@ -1,0 +1,4 @@
+algorithm,mean_cbi_A,mean_cbi_C,mean_delta_cbi,sd_delta_cbi,positive_folds,finite_pairs
+GAM,0.9532,0.9508,-0.00239999999999998,0.0376603239497484,3,5
+GLM,0.595,0.803,0.208,0.25583979362093,5,5
+RF,0.8898,0.942,0.0522,0.0367314579073578,5,5

@@ -1,0 +1,8 @@
+term,max_worst
+s(Elevation_m),0.856692611610129
+s(Slope_deg),0.780747980635213
+s(BIO12_mm),0.356799688555735
+s(TreeCover_pct),0.870204105066265
+s(Grassland_pct),0.605225552820891
+s(BareSparse_pct),0.76264493580634
+s(Sq_detrended_3km),0.731254077802443

@@ -1,0 +1,82 @@
+key,archive_path,kind,description
+alpine_perimeter,01_dati_originali/confini/Alpine_Convention_Perimeter_2025.shp,vector,Alpine Convention perimeter 2025 (Eurac Research and Permanent Secretariat of the Alpine Convention)
+gbif_raw,01_dati_originali/GBIF/occurrence.txt,table,GBIF occurrence download of 13 November 2026 (doi:10.15468/dl.ashdeu); Darwin Core tab-separated file
+gbif_citations,01_dati_originali/GBIF/citations.txt,table,Dataset citations shipped with the GBIF download
+modis_hdf_dir,01_dati_originali/MODIS_MOD44B,directory,MOD44B Collection 6.1 HDF files (tiles h18v04 and h19v04; 2000-2020; 42 files)
+esa_netcdf_dir,01_dati_originali/ESA_CCI,directory,ESA CCI and C3S land-cover NetCDF files present in the archive (2010-2020 only)
+chelsa_monthly_dir,02_dati_elaborati/CHELSA_ritagli_completi,directory,CHELSA v2.1 monthly clips 2000-2020 for pr tasmax and tasmin (756 files)
+chelsa_bioclim_native,02_dati_elaborati/CHELSA_bioclim_2000_2020/CHELSA_BIO5_BIO6_BIO12_2000_2020.tif,raster,BIO5 BIO6 and BIO12 climatologies 2000-2020 at native CHELSA resolution
+chelsa_bioclim_1km,02_dati_elaborati/CHELSA_bioclim_2000_2020/CHELSA_BIO5_BIO6_BIO12_2000_2020_Alpi_1km_EPSG3035.tif,raster,BIO5 BIO6 and BIO12 projected to the 1-km grid
+grid_mask_1km,02_dati_elaborati/griglia_comune/Maschera_Alpi_1km_EPSG3035.tif,raster,1-km EPSG:3035 grid rasterised from the Alpine Convention perimeter
+dem_native_bbox,02_dati_elaborati/Copernicus_topografia/DEM_bbox_nativo.tif,raster,Copernicus GLO-90 mosaic cropped to the Alpine bounding box (native resolution)
+slope_native_bbox,02_dati_elaborati/Copernicus_topografia/Slope_bbox_nativo.tif,raster,Slope in degrees computed at native GLO-90 resolution
+topography_1km,02_dati_elaborati/Copernicus_topografia/Copernicus_Elevation_Slope_Alpi_1km.tif,raster,Mean elevation and mean slope on the 1-km grid
+dem_100m,02_dati_elaborati/Copernicus_topografia/DEM_100m_EPSG3035_Alpi_bbox.tif,raster,100-m EPSG:3035 DEM aligned with the 1-km grid
+dem_100m_extended,02_dati_elaborati/geodiv_multiscala/buffer_DEM/DEM_100m_esteso_4km_corretto_portabile.vrt,raster,100-m DEM extended by a corrected 4-km buffer (portable VRT)
+elevation_moments_1km,02_dati_elaborati/geodiv_multiscala/Momenti_DEM_100m_esteso_corretto_1km.tif,raster,Four within-block elevation moments per 1-km cell (sum z; sum z^2; sum z*row; sum z*column)
+sq_1km,02_dati_elaborati/geodiv_Sq_1km/Sq_originale_detrended_Alpi_1km.tif,raster,Sq at 1 km (layer 1 not detrended; layer 2 detrended)
+sq_3km,02_dati_elaborati/geodiv_multiscala/Sq_detrended_3km_Alpi.tif,raster,Detrended Sq in 3-km windows
+sq_5km,02_dati_elaborati/geodiv_multiscala/Sq_detrended_5km_Alpi.tif,raster,Detrended Sq in 5-km windows
+sq_9km,02_dati_elaborati/geodiv_multiscala/Sq_detrended_9km_Alpi.tif,raster,Detrended Sq in 9-km windows
+sq_undetrended_3km,07_analisi_finale/18_controlli_integrativi/18_Sq_undetrended_3km.tif,raster,Root-mean-square elevation deviation in 3-km windows without plane removal (RAW control)
+slope_mean_3km,07_analisi_finale/18_controlli_integrativi/19_Slope_mean_3km.tif,raster,Mean 100-m slope in 3-km windows (SLOPE control)
+modis_annual_dir,02_dati_elaborati/MODIS_treecover_1km,directory,Annual MOD44B tree cover on the 1-km grid (2000-2020)
+treecover_mean_1km,02_dati_elaborati/MODIS_treecover_1km/MOD44B_TreeCover_mean_nvalid_2000_2020_Alpi_1km.tif,raster,Mean tree cover 2000-2020 and number of valid years
+esa_annual_dir,02_dati_elaborati/ESA_habitat_1km,directory,Annual ESA CCI and C3S land-cover fractions on the 1-km grid (2000-2020)
+esa_grassland_mean,02_dati_elaborati/ESA_habitat_1km/ESA_Grassland_mean_nvalid_2000_2020_Alpi_1km_verificato.tif,raster,Mean grassland fraction 2000-2020 and number of valid years
+esa_baresparse_mean,02_dati_elaborati/ESA_habitat_1km/ESA_BareSparse_mean_nvalid_2000_2020_Alpi_1km_verificato.tif,raster,Mean bare or sparse fraction 2000-2020 and number of valid years
+predictors_preliminary,02_dati_elaborati/stack_ambientale/Predittori_ambientali_preliminari_Alpi_1km.tif,raster,Ten candidate predictors on the 1-km grid
+baseline_stack,02_dati_elaborati/stack_ambientale/scenari_candidati/Scenario_A_Elevazione_1km.tif,raster,Six baseline predictors on the 1-km grid
+model_mask,02_dati_elaborati/stack_ambientale/scenari_candidati/Maschera_modellistica_Scenario_A_1km.tif,raster,Cells with all six baseline predictors inside the perimeter
+gbif_filtered_records,02_dati_elaborati/GBIF/GBIF_record_filtrati_500m.csv,table,Screened GBIF records with cell assignment
+presence_cells,02_dati_elaborati/GBIF/GBIF_presenze_500m_2705_celle.csv,table,Representative record of each of the 2705 occupied cells
+stable_presence_cells,02_dati_elaborati/GBIF/GBIF_presenze_500m_1880_celle_stabili.csv,table,The 1880 geometrically stable occupied cells
+background_cells,02_dati_elaborati/GBIF/Background_uniforme_Alpi_10000_celle.csv,table,The 10000 background cells (seed 42)
+sampling_folds,02_dati_elaborati/GBIF/Dataset_presenze_background_CV_100km.csv,table,Presence and background cells with their spatial fold
+cv_object,02_dati_elaborati/GBIF/CV_presenze_background_100km_5fold.rds,rds,blockCV cv_spatial object (100-km hexagons; five folds)
+cv_diagnostics,02_dati_elaborati/GBIF/CV_100km_diagnostica.rds,rds,blockCV cv_similarity and cv_plot diagnostics
+model_dataset,02_dati_elaborati/GBIF/Dataset_SDM_completo_12705_celle.rds,rds,Modelling dataset (12705 rows; predictors; folds)
+model_dataset_controls,07_analisi_finale/18_controlli_integrativi/22_data_with_topographic_controls.rds,rds,Modelling dataset with the RAW and SLOPE control predictors
+glm_models_dir,04_modelli/GLM_multiscala,directory,25 fold-wise GLM sdmModels objects
+gam_models_dir,04_modelli/GAM_multiscala,directory,25 fold-wise GAM sdmModels objects
+rf_models_dir,07_analisi_finale/02_RF,directory,25 fold-wise ranger probability forests
+metrics_75,07_analisi_finale/03_metriche/metriche_75_modelli.csv,table,Held-out AUC and CBI of the 75 benchmark models
+map_statistics,07_analisi_finale/03_metriche/statistiche_mappe.csv,table,Summary of the C minus A prediction differences
+stable_models_dir,07_analisi_finale/04_sensibilita,directory,30 models fitted with the 1880 stable presences
+stable_metrics,07_analisi_finale/04_sensibilita/stabili_A_C_30_modelli.csv,table,Held-out AUC of the stable-presence analysis
+buffer_models_dir,04_modelli/sensibilita_buffer10km,directory,20 GLM and GAM models fitted after 10-km training exclusion
+buffer_metrics,05_risultati/tabelle/AUC_buffer10km_GLM_GAM_A_C.csv,table,Held-out AUC of the 10-km exclusion analysis
+buffer_training_removals,07_analisi_finale/19_figure_tesi/Buffer_10km_Training_Removals.csv,table,Training rows removed by the 10-km exclusion
+stable_presences_by_fold,07_analisi_finale/19_figure_tesi/Tabella_presenze_stabili_per_fold.csv,table,Stable and original presences per fold (Table C.1)
+importance_3rep,07_analisi_finale/05_importanza/importanza_permutazione_C3km.csv,table,Permutation importance with three repetitions
+importance_20rep,07_analisi_finale/19_revisione_commenti_20261123/08_Figure8_permutazioni_20.csv,table,Permutation importance with twenty repetitions (Figure 8)
+importance_grouped,07_analisi_finale/05_importanza/permutazione_congiunta_Slope_Sq3km.csv,table,Joint permutation of slope and 3-km roughness
+marginal_curves,07_analisi_finale/05_importanza/curva_marginale_Sq3km.csv,table,Marginal responses to 3-km roughness (Figure 9)
+maps_dir,07_analisi_finale/06_mappe,directory,Full-data models; prediction rasters; RF fold maps
+rf_sd_global,07_analisi_finale/19_figure_tesi/RF_SD_Global_Summary.csv,table,Global summary of the RF between-fold standard deviation
+rf_sd_groups,07_analisi_finale/19_figure_tesi/RF_SD_Spatial_Groups.csv,table,RF between-fold standard deviation by score; elevation and sector
+rf_sd_departures,07_analisi_finale/19_figure_tesi/RF_SD_Fold_Model_Departures.csv,table,Departure of each RF fold map from the fold mean
+figure10_metadata,07_analisi_finale/19_revisione_commenti_20261123/09_Figure10_colour_scale_metadata.csv,table,Colour-scale limit of the Figure 10 difference panels
+topographic_paired_auc,07_analisi_finale/18_controlli_integrativi/51_topographic_paired_AUC.csv,table,Fold-wise AUC of A; C; RAW and SLOPE (Table C.6)
+topographic_summary,07_analisi_finale/18_controlli_integrativi/48_topographic_control_summary.csv,table,Quality control of the RAW and SLOPE predictors
+background_dir,07_analisi_finale/18_controlli_integrativi/53_background_sensitivity,directory,Five alternative background samples and their metrics
+background_paired_auc,07_analisi_finale/18_controlli_integrativi/53_background_sensitivity/background_paired_AUC_per_fold.csv,table,Fold-wise paired AUC for the background replicates
+partition_dir,07_analisi_finale/18_controlli_integrativi/54_spatial_partition_sensitivity,directory,70-km and 120-km partitions and their metrics
+partition_paired_auc,07_analisi_finale/18_controlli_integrativi/54_spatial_partition_sensitivity/alternative_partition_paired_AUC_per_fold.csv,table,Fold-wise paired AUC for the alternative partitions
+partition_summary,07_analisi_finale/18_controlli_integrativi/54_spatial_partition_sensitivity/alternative_partition_summary_by_size.csv,table,Summary by block size (Table C.8)
+gam_kcheck,06_controlli_qualita/GAM/GAM_k_check_25_modelli.csv,table,mgcv k.check results for the 25 GAMs
+gam_concurvity,06_controlli_qualita/GAM/GAM_concurvity_25_modelli.csv,table,mgcv concurvity results for the 25 GAMs
+gam_basis_sensitivity,06_controlli_qualita/GAM/GAM_sensibilita_dimensione_basi.csv,table,Refits with k = 20 for flagged smooths
+gam_k20_predictive,07_analisi_finale/18_controlli_integrativi/46_GAM_k20_predictive_sensitivity.csv,table,Predictive effect of the k = 20 refit
+cv_distances,06_controlli_qualita/CV/CV_distanze_presenze_per_fold.csv,table,Nearest training-presence distances per fold
+cv_buffer_feasibility,06_controlli_qualita/CV/CV_fattibilita_buffer_spaziali.csv,table,Training rows remaining under alternative exclusion buffers
+nearest_training_distances,07_analisi_finale/19_revisione_commenti_20261123/06_all_presence_nearest_train_distances.csv,table,Nearest training-presence distance of each test presence
+vif_maxima,07_analisi_finale/19_revisione_commenti_20261123/04_VIF_maxima_by_sample.csv,table,Maximum VIF by sampling frame
+recomputed_auc_audit,07_analisi_finale/23_verifica_finale_20261123/07_model_predictions_recomputed_AUC.csv,table,AUC recomputed from archived models during the final audit
+gbif_countries,07_analisi_finale/18_controlli_integrativi/55_final_data_quality/02_GBIF_countries.csv,table,Country composition of retained records (Table C.9)
+gbif_datasets,07_analisi_finale/18_controlli_integrativi/55_final_data_quality/03_GBIF_datasets.csv,table,Dataset composition of retained records
+gbif_concentration,07_analisi_finale/18_controlli_integrativi/55_final_data_quality/07_GBIF_concentration_summary.csv,table,25-km concentration summary
+modis_qa_annual,07_analisi_finale/18_controlli_integrativi/55_final_data_quality/31_MODIS_QA_2000_2020_annual.csv,table,Annual MOD44B quality diagnostics (Table C.11)
+modis_qa_overall,07_analisi_finale/18_controlli_integrativi/55_final_data_quality/33_MODIS_QA_2000_2020_overall.csv,table,Overall MOD44B quality diagnostics
+thesis_figures_dir,07_analisi_finale/19_figure_tesi,directory,Figure files produced during the original analysis
+session_info_final,07_analisi_finale/08_provenienza/sessionInfo_finale.txt,text,R session information recorded during the final analysis

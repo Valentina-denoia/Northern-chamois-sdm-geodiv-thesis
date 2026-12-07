@@ -1,0 +1,8 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+07_cv_diagnostics,median distances by fold equal archived values,0,0.00000000000005329070518,0.0000000000000532907051820075,0.000001,PASS,"",""
+07_cv_diagnostics,percentage within 10 km by fold equals archived values,0,0.00000000000004263256415,0.000000000000042632564145606,0.000001,PASS,"",""
+07_cv_diagnostics,presences within 5 km of a training presence (all folds),357,357,0,0,PASS,"",""
+07_cv_diagnostics,presences within 10 km of a training presence (all folds),820,820,0,0,PASS,"",""
+07_cv_diagnostics,MESS novelty (% of test presences) equals archived diagnostics,3.4; 1.4; 0.5; 0.4; 0.2,3.4; 1.4; 0.5; 0.4; 0.2,0,0.000000001,PASS,"",""
+07_cv_diagnostics,test presences per fold in the novelty table,641; 427; 547; 498; 592,641; 427; 547; 498; 592,0,0,PASS,"",""
+07_cv_diagnostics,"autocorrelation range: minimum, median and maximum (km)", 29.08;  69.99; 122.39, 29.08;  69.99; 122.39,0,0.005,PASS,"",variograms use a random sample of 2000 cells

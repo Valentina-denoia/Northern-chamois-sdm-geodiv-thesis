@@ -1,0 +1,12 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+03_sampling,complete modelling cells,190263,190263,0,0,PASS,"",""
+03_sampling,presence cells,2705,2705,0,0,PASS,"",""
+03_sampling,cells available for background sampling,187558,187558,0,0,PASS,"",""
+03_sampling,"background cells equal archived background (same cells, same order)",TRUE,TRUE,0,0,PASS,"",""
+03_sampling,sampled cells and order equal archived design,TRUE,TRUE,0,0,PASS,"",""
+03_sampling,archived cv_spatial object matches archived fold column,TRUE,TRUE,0,0,PASS,"",""
+03_sampling,regenerated folds equal archived folds,TRUE,TRUE,0,0,PASS,"",blockCV 4.0.1 | sf 1.1.3 | the archived folds remain the reference for all models
+03_sampling,rows with a different regenerated fold,0,0,0,0,PASS,"",""
+03_sampling,rows in the sampling design,12705,12705,0,0,PASS,"",""
+03_sampling,stable presences,1880,1880,0,0,PASS,"",""
+03_sampling,stable presences in fold 3 (75.5%),413,413,0,0,PASS,"",""

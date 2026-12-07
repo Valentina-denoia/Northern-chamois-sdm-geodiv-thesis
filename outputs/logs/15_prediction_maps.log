@@ -1,0 +1,30 @@
+﻿[03:08:00] STAGE 15_prediction_maps - Alpine prediction maps
+[03:08:00]   PASS      GLM A_Baseline map equals archived map
+[03:08:01]   PASS      GLM C_3km map equals archived map
+[03:08:01]   PASS      GAM A_Baseline map equals archived map
+[03:08:01]   PASS      GAM C_3km map equals archived map
+[03:08:02]   PASS      RF A_Baseline map equals archived map
+[03:08:02]   PASS      RF C_3km map equals archived map
+[03:08:02]   PASS      Table 8 statistics equal archived statistics
+[03:08:02]   PASS      Figure 10 colour limit
+[03:08:02]   PASS      values beyond the colour limit
+[03:08:03]   PASS      RF fold 1 map equals archived map
+[03:08:05]   PASS      RF fold 2 map equals archived map
+[03:08:06]   PASS      RF fold 3 map equals archived map
+[03:08:06]   PASS      RF fold 4 map equals archived map
+[03:08:08]   PASS      RF fold 5 map equals archived map
+[03:08:08]   PASS      RF fold SD map equals archived map
+[03:08:09]   PASS      RF SD global summary equals archived summary
+[03:08:09]   PASS      RF SD group summaries equal archived values
+[03:08:09]   PASS      fold departures equal archived values
+[03:08:09] STAGE 15_prediction_maps finished in 0.2 min: 18 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:676
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 

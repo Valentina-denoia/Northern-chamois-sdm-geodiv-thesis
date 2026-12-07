@@ -1,0 +1,22 @@
+[02:03:25] STAGE 13_permutation_importance - Permutation importance
+[02:03:27]   GLM fold 1 done
+[02:03:28]   GLM fold 2 done
+[02:03:29]   GLM fold 3 done
+[02:03:30]   GLM fold 4 done
+[02:03:31]   GLM fold 5 done
+[02:06:01]   GAM fold 1 done
+[02:07:45]   GAM fold 2 done
+[02:09:41]   GAM fold 3 done
+[02:11:17]   GAM fold 4 done
+[02:14:26]   GAM fold 5 done
+[02:16:45]   RF fold 1 done
+[02:18:16]   RF fold 2 done
+[02:20:59]   RF fold 3 done
+[02:22:35]   RF fold 4 done
+[02:24:26]   RF fold 5 done
+[02:24:26]   PASS      individual permutations
+[02:24:26]   PASS      individual permutation effects equal archived values
+[02:24:26]   PASS      repetitions 1-3 equal the three-repetition analysis
+[02:24:26]   PASS      grouped permutations
+[02:24:26]   PASS      grouped permutation effects equal archived values
+[02:24:26] STAGE 13_permutation_importance finished in 21.0 min: 5 checks, 0 failed

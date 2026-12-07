@@ -1,0 +1,26 @@
+[02:10:31] STAGE 11_background_replicates - Sensitivity: alternative background samples
+[02:10:32]   PASS      background pool
+[02:10:33]   PASS      predefined blocks reproduce the original folds
+[02:10:33]   PASS      BG_01 background cells equal archived sample
+[02:10:33]   PASS      BG_01 fold assignment reproduced with the archived blocks
+[02:10:33]   PASS      BG_01 background overlap with the original sample
+[02:18:02]   BG_01 completed
+[02:18:02]   PASS      BG_02 background cells equal archived sample
+[02:18:03]   PASS      BG_02 fold assignment reproduced with the archived blocks
+[02:18:03]   PASS      BG_02 background overlap with the original sample
+[02:25:02]   BG_02 completed
+[02:25:02]   PASS      BG_03 background cells equal archived sample
+[02:25:02]   PASS      BG_03 fold assignment reproduced with the archived blocks
+[02:25:02]   PASS      BG_03 background overlap with the original sample
+[02:30:00]   BG_03 completed
+[02:30:00]   PASS      BG_04 background cells equal archived sample
+[02:30:01]   PASS      BG_04 fold assignment reproduced with the archived blocks
+[02:30:01]   PASS      BG_04 background overlap with the original sample
+[02:34:34]   BG_04 completed
+[02:34:34]   PASS      BG_05 background cells equal archived sample
+[02:34:34]   PASS      BG_05 fold assignment reproduced with the archived blocks
+[02:34:34]   PASS      BG_05 background overlap with the original sample
+[02:39:48]   BG_05 completed
+[02:39:48]   PASS      models evaluated
+[02:39:48]   PASS      AUC equals archived AUC (scenario A and C)
+[02:39:48] STAGE 11_background_replicates finished in 29.3 min: 19 checks, 0 failed

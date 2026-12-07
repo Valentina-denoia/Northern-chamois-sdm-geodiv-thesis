@@ -1,0 +1,24 @@
+﻿[01:48:56] STAGE 03_sampling - Background sampling and spatial folds
+[01:48:57]   PASS      complete modelling cells
+[01:48:57]   PASS      presence cells
+[01:48:57]   PASS      cells available for background sampling
+[01:48:57]   PASS      background cells equal archived background (same cells, same order)
+[01:48:57]   PASS      sampled cells and order equal archived design
+[01:49:00]   PASS      archived cv_spatial object matches archived fold column
+[01:49:00]   PASS      regenerated folds equal archived folds
+[01:49:00]   PASS      rows with a different regenerated fold
+[01:49:00]   PASS      rows in the sampling design
+[01:49:00]   PASS      stable presences
+[01:49:00]   PASS      stable presences in fold 3 (75.5%)
+[01:49:00] STAGE 03_sampling finished in 0.1 min: 11 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:570
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sf' was built under R version 4.5.3 
+4: package 'blockCV' was built under R version 4.5.3 

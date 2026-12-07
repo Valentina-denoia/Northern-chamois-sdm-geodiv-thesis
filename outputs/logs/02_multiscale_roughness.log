@@ -1,0 +1,26 @@
+﻿[03:08:16] STAGE 02_roughness - Multiscale detrended roughness
+[03:08:16]   PASS      extended DEM resolution is 100 m
+[03:08:16]   PASS      moment raster has four layers
+[03:08:16]   PASS      DEM and moment grids are aligned (10 x 10 cells per block)
+[03:08:18]   PASS      Sq 1 km from moments equals archived raster
+[03:08:18]   PASS      Sq 1 km cells with values
+[03:08:20]   PASS      Sq 3 km from moments equals archived raster
+[03:08:20]   PASS      Sq 3 km cells with values
+[03:08:21]   PASS      Sq 5 km from moments equals archived raster
+[03:08:21]   PASS      Sq 5 km cells with values
+[03:08:23]   PASS      Sq 9 km from moments equals archived raster
+[03:08:23]   PASS      Sq 9 km cells with values
+[03:08:25]   PASS      direct windows evaluated
+[03:08:25]   PASS      direct plane fit equals moment algebra on identical elevations (m)
+[03:08:25]   DIFFERENT direct fits on the current DEM file versus archived Sq (maximum, m)
+[03:09:22]   DIFFERENT Sq from the current DEM file versus archived Sq at the 12,705 cells (maximum, m)
+[03:09:22] STAGE 02_roughness finished in 1.1 min: 15 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:676
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 

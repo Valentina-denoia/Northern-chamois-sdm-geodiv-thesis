@@ -1,0 +1,27 @@
+﻿[03:01:26] STAGE 10_topographic_controls - Sensitivity: topographic control descriptors
+[03:01:27]   PASS      RAW 3 km equals archived raster
+[03:01:28]   PASS      1-km block means of the 100-m slope equal the archived block layer (degrees)
+[03:01:29]   PASS      SLOPE 3 km equals archived raster
+[03:01:36]   DIFFERENT 100-m slope from the current DEM file versus archived 100-m slope (maximum, degrees)
+[03:01:37]   PASS      RAW values at the 12,705 cells equal archived dataset
+[03:01:37]   PASS      SLOPE values at the 12,705 cells equal archived dataset
+[03:01:37]   PASS      RAW is never smaller than detrended Sq
+[03:01:37]   PASS      means of Sq, RAW and SLOPE
+[03:01:37]   PASS      medians of Sq, RAW and SLOPE
+[03:01:37]   PASS      Spearman rho RAW-Sq, RAW-slope, SLOPE3-slope
+[03:01:37]   PASS      direct mean slope equals SLOPE raster (maximum, degrees)
+[03:01:37]   DIFFERENT direct RAW on the current DEM file equals RAW raster (maximum, m)
+[03:07:17]   PASS      models evaluated
+[03:07:17]   PASS      RAW AUC equals archived AUC
+[03:07:17]   PASS      SLOPE AUC equals archived AUC
+[03:07:17] STAGE 10_topographic_controls finished in 5.9 min: 15 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:676
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 

@@ -1,0 +1,6 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+12_spatial_partitions,BLOCK_070km folds regenerated identically,TRUE,TRUE,0,0,PASS,"",""
+12_spatial_partitions,BLOCK_120km folds regenerated identically,TRUE,TRUE,0,0,PASS,"",""
+12_spatial_partitions,models evaluated,60,60,0,0,PASS,"",""
+12_spatial_partitions,AUC equals archived AUC (scenario A and C),0,5.551115123e-16,5.55111512312578e-16,0.0000000001,PASS,"",""
+12_spatial_partitions,positive fold comparisons across block sizes,40,40,0,0,PASS,"",""

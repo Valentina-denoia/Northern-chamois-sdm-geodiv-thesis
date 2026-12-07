@@ -1,0 +1,10 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+06_gam_diagnostics,smooth terms checked,170,170,0,0,PASS,"",""
+06_gam_diagnostics,EDF equal archived values,0,5.329070518e-15,5.32907051820075e-15,0.00000001,PASS,"",""
+06_gam_diagnostics,k-index equal archived values,0,4.440892099e-15,4.44089209850063e-15,0.00000001,PASS,"",k-index uses a random subsample
+06_gam_diagnostics,randomisation p-values equal archived values,0,0,0,0.00000001,PASS,"",""
+06_gam_diagnostics,smooths flagged for review,11,11,0,0,PASS,"",""
+06_gam_diagnostics,concurvity equals archived values,0,5.551115123e-16,5.55111512312578e-16,0.00000001,PASS,"",""
+06_gam_diagnostics,k = 20 EDF equal archived values,0,0.00000000000002486899575,0.0000000000000248689957516035,0.000001,PASS,"",""
+06_gam_diagnostics,k = 20 deviance explained equals archived values,0,3.053113318e-16,3.05311331771918e-16,0.00000001,PASS,"",""
+06_gam_diagnostics,scenario C fold 2: AUC original and k = 20,0.6802357173; 0.6802674937,0.6802357173; 0.6802674937,4.44089209850063e-16,0.0000000001,PASS,"",""

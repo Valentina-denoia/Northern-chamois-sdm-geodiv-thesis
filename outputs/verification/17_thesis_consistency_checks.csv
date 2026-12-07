@@ -1,0 +1,2 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+17_thesis_consistency,register values with a regenerated source,253,253,0,0,PASS,"",""

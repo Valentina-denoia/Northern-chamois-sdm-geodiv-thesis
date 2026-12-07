@@ -1,0 +1,43 @@
+﻿[01:49:05] STAGE 04_dataset - Modelling dataset and collinearity
+[01:49:05]   PASS      all predictor values finite
+[01:49:06]   PASS      cell order equals archived dataset
+[01:49:06]   PASS      presence and fold columns equal archived dataset
+[01:49:06]   PASS      Elevation_m equals archived dataset
+[01:49:06]   PASS      Slope_deg equals archived dataset
+[01:49:06]   PASS      BIO12_mm equals archived dataset
+[01:49:06]   PASS      TreeCover_pct equals archived dataset
+[01:49:06]   PASS      Grassland_pct equals archived dataset
+[01:49:06]   PASS      BareSparse_pct equals archived dataset
+[01:49:06]   PASS      Sq_detrended_1km equals archived dataset
+[01:49:06]   PASS      Sq_detrended_3km equals archived dataset
+[01:49:06]   PASS      Sq_detrended_5km equals archived dataset
+[01:49:06]   PASS      Sq_detrended_9km equals archived dataset
+[01:49:06]   PASS      rho Sq 3 km - slope
+[01:49:06]   PASS      rho elevation - slope
+[01:49:06]   PASS      rho elevation - Sq 3 km
+[01:49:06]   PASS      rho tree cover - bare/sparse
+[01:49:07]   PASS      maximum VIF, 12,705 observations, baseline
+[01:49:07]   PASS      maximum VIF, 12,705 observations, scenario C
+[01:49:07]   PASS      maximum VIF, 10,000 grid cells, baseline
+[01:49:07]   PASS      maximum VIF, 10,000 grid cells, scenario C
+[01:49:07]   PASS      exploratory 1-km: maximum VIF with undetrended Sq
+[01:49:07]   PASS      exploratory 1-km: VIF of undetrended Sq
+[01:49:07]   PASS      exploratory 1-km: maximum VIF with detrended Sq
+[01:49:07]   PASS      exploratory 1-km: VIF of detrended Sq
+[01:49:07]   PASS      rho elevation - BIO5
+[01:49:07]   PASS      rho elevation - BIO6
+[01:49:07]   PASS      VIF of elevation, BIO5 and BIO6 with both temperatures added
+[01:49:07]   PASS      Sq 3 km 5th and 95th percentiles (m)
+[01:49:08] STAGE 04_dataset finished in 0.0 min: 29 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:570
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: In `[.data.table`(archived, , ..all_predictors) :
+  Both 'all_predictors' and '..all_predictors' exist in calling scope. Please remove the '..all_predictors' variable 
+in calling scope for clarity.

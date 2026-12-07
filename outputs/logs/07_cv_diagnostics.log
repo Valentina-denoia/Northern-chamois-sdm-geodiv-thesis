@@ -1,0 +1,23 @@
+﻿[02:27:59] STAGE 07_cv_diagnostics - Spatial cross-validation diagnostics
+[02:27:59]   PASS      median distances by fold equal archived values
+[02:27:59]   PASS      percentage within 10 km by fold equals archived values
+[02:27:59]   PASS      presences within 5 km of a training presence (all folds)
+[02:27:59]   PASS      presences within 10 km of a training presence (all folds)
+[02:28:02]   PASS      MESS novelty (% of test presences) equals archived diagnostics
+[02:28:02]   PASS      test presences per fold in the novelty table
+Rscript.exe : Registered S3 method overwritten by 'stars':
+In riga:1 car:494
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Registered S3 m...ten by 'stars'::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  method                  from
+  st_interpolate_aw.stars sf  
+[02:28:13]   PASS      autocorrelation range: minimum, median and maximum (km)
+[02:28:13] STAGE 07_cv_diagnostics finished in 0.2 min: 7 checks, 0 failed
+Warning messages:
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sf' was built under R version 4.5.3 
+4: package 'blockCV' was built under R version 4.5.3 

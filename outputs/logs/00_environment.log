@@ -1,0 +1,79 @@
+﻿[01:42:09] STAGE 00_environment - Study grid and environmental predictors
+[01:42:10]   PASS      grid extent, resolution and dimensions equal archived grid
+[01:42:10]   DIFFERENT grid coordinate reference system equals archived grid
+[01:42:10]   PASS      cells inside the perimeter
+[01:42:10]   PASS      cells differing from archived grid
+[01:42:19]   PASS      BIO12 native climatology equals archived layer
+[01:42:19]   PASS      BIO12 on the 1-km grid equals archived layer
+[01:42:28]   PASS      native slope equals archived native slope
+[01:42:34]   PASS      elevation on the 1-km grid equals archived layer
+[01:42:34]   PASS      slope on the 1-km grid equals archived layer
+[01:42:34]   PASS      annual MOD44B layers available
+[01:42:34]   PASS      MOD44B HDF files available
+[01:42:38]   PASS      MOD44B 2000 rebuilt from HDF equals archived annual layer
+[01:42:42]   PASS      MOD44B 2001 rebuilt from HDF equals archived annual layer
+[01:42:47]   PASS      MOD44B 2002 rebuilt from HDF equals archived annual layer
+[01:42:51]   PASS      MOD44B 2003 rebuilt from HDF equals archived annual layer
+[01:42:56]   PASS      MOD44B 2004 rebuilt from HDF equals archived annual layer
+[01:43:00]   PASS      MOD44B 2005 rebuilt from HDF equals archived annual layer
+[01:43:05]   PASS      MOD44B 2006 rebuilt from HDF equals archived annual layer
+[01:43:10]   PASS      MOD44B 2007 rebuilt from HDF equals archived annual layer
+[01:43:14]   PASS      MOD44B 2008 rebuilt from HDF equals archived annual layer
+[01:43:19]   PASS      MOD44B 2009 rebuilt from HDF equals archived annual layer
+[01:43:23]   PASS      MOD44B 2010 rebuilt from HDF equals archived annual layer
+[01:43:27]   PASS      MOD44B 2011 rebuilt from HDF equals archived annual layer
+[01:43:31]   PASS      MOD44B 2012 rebuilt from HDF equals archived annual layer
+[01:43:36]   PASS      MOD44B 2013 rebuilt from HDF equals archived annual layer
+[01:43:40]   PASS      MOD44B 2014 rebuilt from HDF equals archived annual layer
+[01:43:44]   PASS      MOD44B 2015 rebuilt from HDF equals archived annual layer
+[01:43:48]   PASS      MOD44B 2016 rebuilt from HDF equals archived annual layer
+[01:43:53]   PASS      MOD44B 2017 rebuilt from HDF equals archived annual layer
+[01:43:57]   PASS      MOD44B 2018 rebuilt from HDF equals archived annual layer
+[01:44:01]   PASS      MOD44B 2019 rebuilt from HDF equals archived annual layer
+[01:44:05]   PASS      MOD44B 2020 rebuilt from HDF equals archived annual layer
+[01:44:06]   PASS      mean tree cover 2000-2020 equals archived layer
+[01:44:06]   PASS      annual Grassland layers available
+[01:44:07]   PASS      mean Grassland fraction equals archived layer
+[01:44:07]   PASS      annual BareSparse layers available
+[01:44:08]   PASS      mean BareSparse fraction equals archived layer
+[01:44:09]   PASS      ESA Grassland 2016 rebuilt from NetCDF equals archived annual layer
+[01:44:11]   PASS      ESA BareSparse 2016 rebuilt from NetCDF equals archived annual layer
+[01:44:12]   PASS      ESA Grassland 2017 rebuilt from NetCDF equals archived annual layer
+[01:44:13]   PASS      ESA BareSparse 2017 rebuilt from NetCDF equals archived annual layer
+[01:44:14]   PASS      ESA Grassland 2018 rebuilt from NetCDF equals archived annual layer
+[01:44:15]   PASS      ESA BareSparse 2018 rebuilt from NetCDF equals archived annual layer
+[01:44:17]   PASS      ESA Grassland 2019 rebuilt from NetCDF equals archived annual layer
+[01:44:18]   PASS      ESA BareSparse 2019 rebuilt from NetCDF equals archived annual layer
+[01:44:20]   PASS      ESA Grassland 2020 rebuilt from NetCDF equals archived annual layer
+[01:44:21]   PASS      ESA BareSparse 2020 rebuilt from NetCDF equals archived annual layer
+[01:44:22]   PASS      ESA Grassland 2010 rebuilt from NetCDF equals archived annual layer
+[01:44:23]   PASS      ESA BareSparse 2010 rebuilt from NetCDF equals archived annual layer
+[01:44:24]   PASS      ESA Grassland 2011 rebuilt from NetCDF equals archived annual layer
+[01:44:26]   PASS      ESA BareSparse 2011 rebuilt from NetCDF equals archived annual layer
+[01:44:27]   PASS      ESA Grassland 2012 rebuilt from NetCDF equals archived annual layer
+[01:44:28]   PASS      ESA BareSparse 2012 rebuilt from NetCDF equals archived annual layer
+[01:44:30]   PASS      ESA Grassland 2013 rebuilt from NetCDF equals archived annual layer
+[01:44:31]   PASS      ESA BareSparse 2013 rebuilt from NetCDF equals archived annual layer
+[01:44:33]   PASS      ESA Grassland 2014 rebuilt from NetCDF equals archived annual layer
+[01:44:34]   PASS      ESA BareSparse 2014 rebuilt from NetCDF equals archived annual layer
+[01:44:35]   PASS      ESA Grassland 2015 rebuilt from NetCDF equals archived annual layer
+[01:44:37]   PASS      ESA BareSparse 2015 rebuilt from NetCDF equals archived annual layer
+[01:44:37]   PASS      Elevation_m in rebuilt baseline stack equals archived stack
+[01:44:37]   PASS      Slope_deg in rebuilt baseline stack equals archived stack
+[01:44:37]   PASS      BIO12_mm in rebuilt baseline stack equals archived stack
+[01:44:37]   PASS      TreeCover_pct in rebuilt baseline stack equals archived stack
+[01:44:37]   PASS      Grassland_pct in rebuilt baseline stack equals archived stack
+[01:44:38]   PASS      BareSparse_pct in rebuilt baseline stack equals archived stack
+[01:44:38]   PASS      cells with all six predictors
+[01:44:38]   PASS      modelling domain equals archived mask
+[01:44:38]   PASS      cells lacking only tree cover
+[01:44:38] STAGE 00_environment finished in 2.5 min: 68 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:501
++ ... CDF='TRUE'; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 

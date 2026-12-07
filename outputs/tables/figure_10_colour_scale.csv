@@ -1,0 +1,2 @@
+rule,limit,values_beyond_limit,finite_values
+99th percentile of |C - A| pooled over algorithms,0.173473293781281,5708,570789

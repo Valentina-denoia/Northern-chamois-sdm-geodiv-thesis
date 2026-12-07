@@ -1,0 +1,77 @@
+﻿Rscript.exe : Linking to GEOS 3.14.1, GDAL 3.12.1, PROJ 9.7.1; sf_use_s2() is TRUE
+In riga:1 car:370
++ ... amois-sdm'; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Linking to GEOS...se_s2() is TRUE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+blockCV 4.0.1
+    algorithm scenario mean_delta_auc sd_delta_auc positive_folds n_folds
+       <char>   <char>          <num>        <num>          <int>   <int>
+ 1:       GAM    B_1km   0.0055972697  0.001293426              5       5
+ 2:       GAM    C_3km   0.0086265114  0.002636352              5       5
+ 3:       GAM    D_5km   0.0034629612  0.004825095              4       5
+ 4:       GAM    E_9km  -0.0014310564  0.004364578              2       5
+ 5:       GLM    B_1km   0.0055810287  0.001659020              5       5
+ 6:       GLM    C_3km   0.0107699292  0.005034343              5       5
+ 7:       GLM    D_5km   0.0055462623  0.006041134              4       5
+ 8:       GLM    E_9km   0.0001443165  0.005451687              4       5
+ 9:        RF    B_1km   0.0111694673  0.003754830              5       5
+10:        RF    C_3km   0.0122404674  0.005934766              5       5
+11:        RF    D_5km   0.0081820777  0.008673560              4       5
+12:        RF    E_9km   0.0037780047  0.004988585              4       5
+    algorithm   scenario n_finite
+       <char>     <char>    <int>
+ 1:       GLM A_Baseline        5
+ 2:       GLM      B_1km        5
+ 3:       GLM      C_3km        5
+ 4:       GLM      D_5km        5
+ 5:       GLM      E_9km        5
+ 6:       GAM A_Baseline        5
+ 7:       GAM      B_1km        5
+ 8:       GAM      C_3km        5
+ 9:       GAM      D_5km        5
+10:       GAM      E_9km        5
+11:        RF A_Baseline        5
+12:        RF      B_1km        5
+13:        RF      C_3km        5
+14:        RF      D_5km        5
+15:        RF      E_9km        5
+    algorithm scenario n_finite_pairs mean_delta_cbi
+       <char>   <char>          <int>          <num>
+ 1:       GAM    B_1km              5         0.0176
+ 2:       GAM    C_3km              5        -0.0024
+ 3:       GAM    D_5km              5        -0.0210
+ 4:       GAM    E_9km              5        -0.0230
+ 5:       GLM    B_1km              5        -0.0150
+ 6:       GLM    C_3km              5         0.2080
+ 7:       GLM    D_5km              5         0.0904
+ 8:       GLM    E_9km              5         0.0428
+ 9:        RF    B_1km              5         0.0132
+10:        RF    C_3km              5         0.0522
+11:        RF    D_5km              5         0.0270
+12:        RF    E_9km              5        -0.0202
+Key: <algorithm>
+   algorithm mean_delta_cbi sd_delta_cbi
+      <char>          <num>        <num>
+1:       GAM        -0.0024   0.03766032
+2:       GLM         0.2080   0.25583979
+3:        RF         0.0522   0.03673146
+  listing parses executed                                              check
+1     A.1   TRUE     TRUE         cells and folds identical to archive: TRUE
+2     A.2   TRUE    FALSE                                                   
+3     A.3   TRUE     TRUE         definitions only (run_model_refit = FALSE)
+4     A.4   TRUE     TRUE  GLM C - A mean delta AUC = 0.0108 (thesis 0.0108)
+5     A.5   TRUE    FALSE                                                   
+6     A.6   TRUE     TRUE maximum difference from archived curves = 5.27e-16
+7     A.7   TRUE    FALSE                                                   
+8     A.8   TRUE    FALSE                                                   
+9     A.9   TRUE     TRUE                      all stopifnot() checks passed
+Warning messages:
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 
+4: package 'sf' was built under R version 4.5.3 
+5: package 'blockCV' was built under R version 4.5.3 
+6: package 'ranger' was built under R version 4.5.3 
+7: package 'ecospat' was built under R version 4.5.3 

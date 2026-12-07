@@ -1,0 +1,5 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+05_benchmark,models evaluated,75,75,0,0,PASS,"",""
+05_benchmark,maximum |AUC recomputed from archived models - archived AUC|,0,5.551115123e-16,5.55111512312578e-16,0.000000000001,PASS,"",""
+05_benchmark,maximum |CBI recomputed - archived CBI|,0,0,0,0.000000000001,PASS,"",""
+05_benchmark,finite CBI values,75,75,0,0,PASS,"",""

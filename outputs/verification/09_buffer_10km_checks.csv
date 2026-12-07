@@ -1,0 +1,6 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+09_buffer_10km,training rows removed per fold, 973;  710;  831;  659; 1040, 973;  710;  831;  659; 1040,0,0,PASS,"",""
+09_buffer_10km,mean training rows removed,842.6,842.6,0,0.000000001,PASS,"",""
+09_buffer_10km,models evaluated,20,20,0,0,PASS,"",""
+09_buffer_10km,training sizes equal archived sizes,0,0,0,0,PASS,"",""
+09_buffer_10km,AUC from archived models equals archived AUC,0,5.551115123e-16,5.55111512312578e-16,0.0000000001,PASS,"",""

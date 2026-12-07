@@ -1,0 +1,6 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+13_permutation_importance,individual permutations,2100,2100,0,0,PASS,"",""
+13_permutation_importance,individual permutation effects equal archived values,0,0,0,0.000000000001,PASS,"",""
+13_permutation_importance,repetitions 1-3 equal the three-repetition analysis,0,0,0,0.000000000001,PASS,"",""
+13_permutation_importance,grouped permutations,45,45,0,0,PASS,"",""
+13_permutation_importance,grouped permutation effects equal archived values,0,0,0,0.000000000001,PASS,"",""

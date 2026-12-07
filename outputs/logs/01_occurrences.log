@@ -1,0 +1,14 @@
+﻿[01:44:43] STAGE 01_occurrences - GBIF occurrence screening
+[01:44:45]   PASS      records in the GBIF download
+Rscript.exe : Error in .local(x, y, ...) : unused argument (ID = FALSE)
+In riga:1 car:774
++ ... ROM_NETCDF; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error in .local...nt (ID = FALSE):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Calls: source ... eval -> eval -> screen_occurrences -> extract -> extract
+In addition: Warning messages:
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+Execution halted

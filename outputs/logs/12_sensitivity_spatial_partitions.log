@@ -1,0 +1,20 @@
+﻿[03:07:37] STAGE 12_spatial_partitions - Sensitivity: alternative spatial partitions
+[03:07:42]   PASS      BLOCK_070km folds regenerated identically
+[03:07:42]   BLOCK_070km completed
+[03:07:46]   PASS      BLOCK_120km folds regenerated identically
+[03:07:46]   BLOCK_120km completed
+[03:07:46]   PASS      models evaluated
+[03:07:46]   PASS      AUC equals archived AUC (scenario A and C)
+[03:07:46]   PASS      positive fold comparisons across block sizes
+[03:07:46] STAGE 12_spatial_partitions finished in 0.2 min: 5 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:676
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 
+4: package 'sf' was built under R version 4.5.3 

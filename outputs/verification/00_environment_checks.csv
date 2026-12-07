@@ -1,0 +1,23 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+00_environment,"grid extent, resolution and dimensions equal archived grid",TRUE,TRUE,0,0,PASS,"",""
+00_environment,grid coordinate reference system equals archived grid,TRUE,FALSE,1,0,DIFFERENT,"",WKT strings can differ in metadata while describing the same EPSG:3035 system
+00_environment,cells inside the perimeter,190718,190718,0,0,PASS,"",""
+00_environment,cells differing from archived grid,0,0,0,0,PASS,"",""
+00_environment,BIO12 on the 1-km grid equals archived layer,0,0,0,0.001,PASS,chelsa_bioclim_1km,""
+00_environment,elevation on the 1-km grid equals archived layer,0,0,0,0.001,PASS,"",""
+00_environment,slope on the 1-km grid equals archived layer,0,0,0,0.0001,PASS,"",""
+00_environment,annual MOD44B layers available,21,21,0,0,PASS,"",""
+00_environment,mean tree cover 2000-2020 equals archived layer,0,0.000003814697266,0.000003814697265625,0.0001,PASS,"",""
+00_environment,annual Grassland layers available,21,21,0,0,PASS,"",""
+00_environment,mean Grassland fraction equals archived layer,0,0.000003814697266,0.000003814697265625,0.0001,PASS,"",""
+00_environment,annual BareSparse layers available,21,21,0,0,PASS,"",""
+00_environment,mean BareSparse fraction equals archived layer,0,0.000003814697266,0.000003814697265625,0.0001,PASS,"",""
+00_environment,Elevation_m in rebuilt baseline stack equals archived stack,0,0,0,0.001,PASS,"",""
+00_environment,Slope_deg in rebuilt baseline stack equals archived stack,0,0,0,0.001,PASS,"",""
+00_environment,BIO12_mm in rebuilt baseline stack equals archived stack,0,0,0,0.001,PASS,"",""
+00_environment,TreeCover_pct in rebuilt baseline stack equals archived stack,0,0.000003814697266,0.000003814697265625,0.001,PASS,"",""
+00_environment,Grassland_pct in rebuilt baseline stack equals archived stack,0,0.000003814697266,0.000003814697265625,0.001,PASS,"",""
+00_environment,BareSparse_pct in rebuilt baseline stack equals archived stack,0,0.000003814697266,0.000003814697265625,0.001,PASS,"",""
+00_environment,cells with all six predictors,190263,190263,0,0,PASS,"",""
+00_environment,modelling domain equals archived mask,0,0,0,0,PASS,"",""
+00_environment,cells lacking only tree cover,455,455,0,0,PASS,"",Thesis: 455 grid cells lack MODIS tree cover

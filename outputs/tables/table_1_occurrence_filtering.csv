@@ -1,0 +1,6 @@
+processing_stage,selection_criterion,retained,unit
+GBIF download,Original occurrence archive,379264,records
+Initial screening,"R. rupicapra, 2000-2020, valid coordinates, uncertainty <= 500 m",25006,records
+Geographical screening,Within the modelling domain and valid elevation coverage,24254,records
+Geographical quality control,Exclusion of COUNTRY_COORDINATE_MISMATCH,24251,records
+Spatial aggregation,One presence per 1-km grid cell,2705,cells

@@ -1,0 +1,6 @@
+[02:03:26] STAGE 11_background_replicates - Sensitivity: alternative background samples
+[02:03:28]   PASS      background pool
+[02:03:28]   PASS      predefined blocks reproduce the original folds
+[02:03:28]   PASS      BG_01 background cells equal archived sample
+[02:03:29]   PASS      BG_01 fold assignment reproduced with the archived blocks
+[02:03:29]   PASS      BG_01 background overlap with the original sample

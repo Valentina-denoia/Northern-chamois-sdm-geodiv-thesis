@@ -1,0 +1,25 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+01_occurrences,records in the GBIF download,379264,379264,0,0,PASS,"",""
+01_occurrences,Table 1: screened,25006,25006,0,0,PASS,"",""
+01_occurrences,Table 1: in_domain,24254,24254,0,0,PASS,"",""
+01_occurrences,Table 1: retained,24251,24251,0,0,PASS,"",""
+01_occurrences,Table 1: presence_cells,2705,2705,0,0,PASS,"",""
+01_occurrences,Table 1: stable_cells,1880,1880,0,0,PASS,"",""
+01_occurrences,retained record identifiers equal archived records,TRUE,TRUE,0,0,PASS,"",archived file may include records outside the domain flagged by inside_model_domain
+01_occurrences,presence cell identifiers equal archived cells,TRUE,TRUE,0,0,PASS,"",""
+01_occurrences,representative record per cell equals archived choice,0,0,0,0,PASS,"",""
+01_occurrences,stable cells equal archived stable cells,TRUE,TRUE,0,0,PASS,"",""
+01_occurrences,"records with hasGeospatialIssues = TRUE among the 24,254 in-domain records",3,3,0,0,PASS,"",Checks whether the GBIF geospatial-issue flag coincides with the country mismatch
+01_occurrences,records flagged COUNTRY_COORDINATE_MISMATCH that also have hasGeospatialIssues,3,3,0,0,PASS,"",""
+01_occurrences,records identified as R. r. cartusiana,4,4,0,0,PASS,"",""
+01_occurrences,cells with R. r. cartusiana records,3,3,0,0,PASS,"",""
+01_occurrences,human observations,24239,24239,0,0,PASS,"",""
+01_occurrences,preserved specimens,9,9,0,0,PASS,"",""
+01_occurrences,Table C.9 country counts equal archived table,0,0,0,0,PASS,"",""
+01_occurrences,records in the largest dataset,13169,13169,0,0,PASS,"",""
+01_occurrences,cells of the largest dataset,480,480,0,0,PASS,"",""
+01_occurrences,contributing datasets,95,95,0,0,PASS,"",""
+01_occurrences,occupied 25-km units,250,250,0,0,PASS,"",depends on the origin of the 25-km grid
+01_occurrences,share of presence cells in the ten most occupied 25-km units,0.197781885,0.1977818854,0.00000000039741221424805,0.000001,PASS,"",""
+01_occurrences,250-m threshold: records and cells,24038;  2551,24038;  2551,0,0,PASS,"",""
+01_occurrences,1000-m threshold: records and cells,37204;  3056,37204;  3056,0,0,PASS,"",""

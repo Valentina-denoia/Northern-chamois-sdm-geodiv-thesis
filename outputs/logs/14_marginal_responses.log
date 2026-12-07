@@ -1,0 +1,15 @@
+﻿[02:28:24] STAGE 14_marginal_responses - Marginal responses to 3-km roughness
+[02:28:42]   PASS      curve points
+[02:28:42]   PASS      roughness grid equals archived grid
+[02:28:42]   PASS      mean scores equal archived curves
+[02:28:42] STAGE 14_marginal_responses finished in 0.3 min: 3 checks, 0 failed
+Rscript.exe : Warning messages:
+In riga:1 car:494
++ ... gs/$s.log"; & 'C:\Program Files\R\R-4.5.2\bin\Rscript.exe' -e "setwd( ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning messages::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 

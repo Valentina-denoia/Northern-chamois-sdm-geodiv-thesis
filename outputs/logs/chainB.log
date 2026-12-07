@@ -1,0 +1,10 @@
+Warning messages:
+1: package 'data.table' was built under R version 4.5.3 
+2: package 'terra' was built under R version 4.5.3 
+3: package 'sdm' was built under R version 4.5.3 
+Warning message:
+package 'sf' was built under R version 4.5.3 
+Error in check_duplicate_names(x) : 
+  x has duplicated column name [algorithm]. Please remove or rename the duplicate and try again.
+Calls: source ... check_duplicate_names -> stopf -> raise_condition -> signal
+Execution halted

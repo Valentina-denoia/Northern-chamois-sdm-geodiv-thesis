@@ -1,0 +1,4 @@
+stage,item,expected,observed,max_abs_difference,tolerance,status,source,note
+14_marginal_responses,curve points,120,120,0,0,PASS,"",""
+14_marginal_responses,roughness grid equals archived grid,0,0.0000000000004547473509,0.000000000000454747350886464,0.0001,PASS,"",""
+14_marginal_responses,mean scores equal archived curves,0,5.273559367e-16,5.27355936696949e-16,0.00000001,PASS,"",""
