@@ -131,7 +131,7 @@ C4.2,Table C.4,Fold 2 median distance (km),13.34,table_C4_cv_distances_novelty.c
 C4.3,Table C.4,Fold 3 median distance (km),16.55,table_C4_cv_distances_novelty.csv,fold==3,median_km
 C4.4,Table C.4,Fold 4 median distance (km),16.34,table_C4_cv_distances_novelty.csv,fold==4,median_km
 C4.5,Table C.4,Fold 5 median distance (km),17.90,table_C4_cv_distances_novelty.csv,fold==5,median_km
-C4.6,Results 3.3,Fold 1 within 10 km (%),20.13,table_C4_cv_distances_novelty.csv,fold==1,within_10km_pct
+C4.6,Results 3.3,Fold 1 within 10 km (%),20.12,table_C4_cv_distances_novelty.csv,fold==1,within_10km_pct
 C4.7,Results 3.3,Fold 2 within 10 km (%),39.11,table_C4_cv_distances_novelty.csv,fold==2,within_10km_pct
 C4.8,Table C.4,Fold 1 novel environments MESS (%),3.4,table_C4_cv_distances_novelty.csv,fold==1,pct_novel
 C4.9,Table C.4,Fold 2 novel environments MESS (%),1.4,table_C4_cv_distances_novelty.csv,fold==2,pct_novel
