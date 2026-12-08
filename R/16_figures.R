@@ -36,7 +36,9 @@ theme_map <- function() {
 save_figure <- function(plot, name, width, height) {
   path <- file.path(figure_dir, name)
   ggsave(path, plot, width = width, height = height, dpi = 300, bg = "white")
-  verify(paste("figure written:", name), TRUE, file.exists(path))
+verify(paste("Figure file created:", name), TRUE,
+       file.exists(path),
+       note = "File-generation check; not a scientific validation of graphical content.")
 }
 table_or_archive <- function(file, key) {
   path <- output_file("tables", file)
