@@ -31,6 +31,26 @@ the thesis.
 Before depositing input data with the repository (for example on Zenodo),
 check the licence of each source. GBIF downloads carry the licences of their
 constituent datasets, and the download citation must be given. Copernicus,
+
+## Derived topographic rasters
+
+The distributed 1-km detrended Sq raster contains the second
+layer of the original two-layer raster, which represents
+roughness after removal of the local elevation trend.
+
+The 3-, 5- and 9-km detrended Sq rasters are identical to the
+corresponding archived files.
+
+The distributed RAW and SLOPE control rasters were masked
+to the modelling domain. Differences from the archived
+surfaces within shared valid cells are attributable to
+numerical precision.
+
+The archived elevation moments and modelling predictors
+are retained because the available 100-m DEM was rewritten
+after the original roughness calculations. Reconstruction
+from the current DEM does not reproduce the original
+roughness surfaces exactly.
 CHELSA, MODIS and ESA CCI products each have their own terms of use. The
 repository provides code and derived summary tables only. Depositing the
 processed modelling dataset (`Dataset_SDM_completo_12705_celle.rds`) together
