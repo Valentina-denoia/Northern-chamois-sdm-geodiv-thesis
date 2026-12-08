@@ -207,6 +207,13 @@ run_fold_experiment <- function(experiment, data, scenarios, algorithms, cache_d
     test_fold <- grid$fold[i]
     cache <- file.path(cache_dir, sprintf("%s_%s_%s_fold%d.rds", experiment, algorithm, scenario, test_fold))
     predictions <- cached_rds(cache, function() {
+            archived_path <- archived_model_path(algorithm, scenario, test_fold)
+
+      if (!refit && (is.null(archived_path) ||
+                     !file.exists(archived_path))) {
+        stop("No archived model or cached predictions available for: ",
+             basename(cache))
+      }
       fold_predictions(algorithm, data, scenarios[[scenario]], test_fold,
                        archived_model_path(algorithm, scenario, test_fold), refit)
     })
