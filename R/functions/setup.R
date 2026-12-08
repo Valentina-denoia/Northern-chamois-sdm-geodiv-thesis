@@ -68,10 +68,24 @@ output_file <- function(...) {
 
 # Return a cached object if present, otherwise compute and store it (resumable runs).
 cached_rds <- function(path, compute) {
-  if (file.exists(path)) return(readRDS(path))
+
+  if (file.exists(path)) {
+    message("Reusing archived object: ", basename(path))
+    return(readRDS(path))
+  }
+
+  if (!identical(Sys.getenv("CHAMOIS_ALLOW_RECOMPUTE"), "TRUE")) {
+    stop("Archived object unavailable; recomputation is disabled: ", path)
+  }
+
+  message("Computing new object: ", basename(path))
+
   value <- compute()
+
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+
   saveRDS(value, path)
+
   value
 }
 
