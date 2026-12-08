@@ -41,9 +41,14 @@ writeRaster(grid_mask, file.path(environment_dir, "alpine_grid_1km.tif"), overwr
 archived_grid <- rast(archive_file("grid_mask_1km"))
 verify("grid extent, resolution and dimensions equal archived grid", TRUE,
        isTRUE(compareGeom(grid_mask, archived_grid, crs = FALSE, stopOnError = FALSE)))
-verify("grid coordinate reference system equals archived grid", TRUE,
-       same.crs(grid_mask, archived_grid), required = FALSE,
-       note = "WKT strings can differ in metadata while describing the same EPSG:3035 system")
+expected_crs <- sf::st_crs(3035)
+
+generated_crs <- sf::st_crs(terra::crs(grid_mask))
+archived_crs <- sf::st_crs(terra::crs(archived_grid))
+
+verify("Generated and archived grids use EPSG:3035", TRUE,
+       isTRUE(generated_crs == expected_crs) &&
+       isTRUE(archived_crs == expected_crs))
 verify("cells inside the perimeter", PARAMS$n_alpine_grid_cells,
        global(!is.na(grid_mask), "sum")[1, 1])
 verify("cells differing from archived grid", 0, na_pattern_mismatch(grid_mask, archived_grid))
