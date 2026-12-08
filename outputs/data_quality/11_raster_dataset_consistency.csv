@@ -1,0 +1,8 @@
+Predictor,Maximum_absolute_error,Mean_absolute_error,N_outside_tolerance
+Elevation_m,0,0,0
+Slope_deg,0,0,0
+BIO12_mm,0,0,0
+TreeCover_pct,0,0,0
+Grassland_pct,0,0,0
+BareSparse_pct,0,0,0
+Sq_detrended_3km,0,0,0

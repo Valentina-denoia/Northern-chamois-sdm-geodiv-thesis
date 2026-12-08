@@ -1,0 +1,3 @@
+Metric,Years,N_archived_finite,N_reconstructed_finite,N_compared,N_mask_disagreement,Mean_absolute_error,Maximum_absolute_error,N_outside_tolerance
+Grassland,21,190718,190718,190718,0,1.1094674937273e-07,3.814697265625e-06,0
+BareSparse,21,190718,190718,190718,0,9.40461223961193e-09,3.814697265625e-06,0

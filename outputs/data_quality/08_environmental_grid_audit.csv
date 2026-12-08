@@ -1,0 +1,5 @@
+Check,Actual,Expected,Match
+Candidate environmental cells,190718,190718,TRUE
+Missing tree-cover cells,455,455,TRUE
+Complete baseline cells,190263,190263,TRUE
+Complete A+C cells,190263,190263,TRUE
