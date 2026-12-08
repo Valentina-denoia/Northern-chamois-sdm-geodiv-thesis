@@ -30,7 +30,7 @@ model_data <- cbind(design[, .(cell_id, x_3035, y_3035, presence, fold)], values
 presence_cells <- fread(output_file("data", "occurrences", "presence_cells_2705.csv"))
 model_data <- merge(model_data, presence_cells[, .(cell_id, countryCode, stable_assignment)],
                     by = "cell_id", all.x = TRUE, sort = FALSE)
-model_data[presence == 0L, stable_assignment := FALSE]
+
 model_data <- model_data[match(design$cell_id, cell_id)]
 verify("all predictor values finite", TRUE, all(is.finite(as.matrix(model_data[, ..all_predictors]))))
 
@@ -44,8 +44,11 @@ for (predictor in all_predictors) {
   verify(sprintf("%s equals archived dataset", predictor), 0,
          max(abs(model_data[[predictor]] - archived[[predictor]])), tolerance = 1e-3)
 }
-# The archived values are used downstream so that every model sees identical inputs.
+# Retain the original modelling inputs and metadata after verification.
 model_data[, (all_predictors) := archived[, all_predictors, with = FALSE]]
+
+model_data[, countryCode := archived$countryCode]
+model_data[, stable_assignment := archived$stable_assignment]
 saveRDS(model_data, output_file("data", "model_dataset.rds"))
 
 # ---- Collinearity ----------------------------------------------------------
