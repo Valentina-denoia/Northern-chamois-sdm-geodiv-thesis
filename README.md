@@ -5,8 +5,16 @@ Models of Northern Chamois (*Rupicapra rupicapra*) across the European Alps.**
 Analysis code of the MSc thesis by Valentina De Noia, University of Bologna
 (supervisor: Prof. Duccio Rocchini), academic year 2025/2026.
 
-This repository contains the R workflow used for the analyses reported in the MSc thesis. The workflow is organised into 18 stages. Depending on the settings in `config/run_options.R`, stages can reuse archived intermediate objects or recompute outputs from the available source inputs. Each stage records verification checks in `outputs/verification/`, including comparisons with archived outputs from the original project. The numerical values listed in `config/thesis_reported_values.csv` are mapped to their source output tables and checked by `R/17_thesis_consistency.R`.
+This repository accompanies the MSc thesis by Valentina
+De Noia and provides a structured reconstruction of the
+analytical workflow, together with modelling inputs,
+archived predictions, geographical prediction surfaces,
+analytical results and verification records.
 
+The workflow comprises 18 stages covering environmental
+data preparation, occurrence screening, spatial sampling,
+species distribution modelling, sensitivity analyses and
+model interpretation.
 ## Context and objectives
 
 Species distribution models (SDMs) relate occurrence records to environmental
@@ -89,57 +97,37 @@ northern-chamois-sdm/
     ├── tables/                   all regenerated tables (CSV)
     ├── figures/                  Figures 4-11 (PNG)
     └── verification/             checks of every stage; thesis_consistency.md
+    ├── data/          Derived environmental and modelling inputs
+    ├── models/        Archived held-out predictions
+    ├── maps/          Geographical prediction surfaces
+    ├── data_quality/  Archived environmental quality diagnostics
+    ├── tables/        Analytical results and thesis tables
+    ├── figures/       Computational figures
+    ├── verification/  Numerical and technical checks
+    └── logs/          Computational environment and execution records
 ```
 
-Large intermediate files are written to `outputs/data/`, `outputs/models/`
-and `outputs/maps/`. They are excluded from version control.
+
 
 ## Requirements
 
-R 4.5.2 and the package versions of Table B.1 of the thesis: terra 1.9-50,
-sf 1.1-3, data.table 1.18.6.1, blockCV 4.0-1, sdm 1.2-59, mgcv 1.9-3, ranger
-0.18.0, geodiv 1.1.1, ecospat 4.1.4 and ggplot2 4.0.3. Also needed: patchwork,
-scales, rnaturalearth (country borders in maps; optional) and xml2 (Appendix A
-build only). Stage 17 records the session (`outputs/logs/sessionInfo.txt`).
-The runs reported in `docs/verification_report.md` used R 4.5.2 on Windows 11.
+The software versions used for the original analyses are documented in Table B.1 and the archived session information.
 
-```r
-install.packages(c("terra", "sf", "data.table", "blockCV", "sdm", "mgcv", "ranger",
-                   "geodiv", "ecospat", "ggplot2", "patchwork", "scales", "rnaturalearth", "xml2"))
-```
+Subsequent verification sessions are recorded separately in `outputs/logs/current_audit_sessionInfo.txt` and `outputs/logs/current_audit_package_versions.csv`.
 
-## Reproducing the analyses
+## Using the analytical workflow
 
-1. Obtain the project archive. It contains the GBIF download, the source
-   rasters and the archived intermediate files; see
-   [`docs/data_sources.md`](docs/data_sources.md).
-2. Copy `config/local_paths_template.R` to `config/local_paths.R` and set
-   `LOCAL_ARCHIVE_DIR`, or set the environment variable `CHAMOIS_ARCHIVE_DIR`.
-3. From the repository root, run either of these:
+The distributed analytical outputs can be inspected without refitting the models.
 
-   ```r
-   Rscript run_pipeline.R          # all stages
-   Rscript run_pipeline.R 05 13    # selected stages
-   ```
+To verify the registered numerical values reported in the thesis, configure the original archive location through `config/local_paths.R` or the `CHAMOIS_ARCHIVE_DIR` environment variable.
 
-4. Read `outputs/verification/thesis_consistency.md` and the per-stage
-   `*_checks.csv` files. A stage stops if a required check fails. Checks
-   marked `DIFFERENT` are documented, expected discrepancies.
+From the repository root, run:     Rscript run_pipeline.R 17
 
-Switches in `config/run_options.R` choose between reusing archived
-intermediate objects and recomputing them: model refits, permutations, maps,
-and the rebuild of predictors from the raw HDF/NetCDF files. With
-`model_engine = "direct"`, GLMs and GAMs are fitted with `glm()` and
-`mgcv::gam()` using exactly the specification that `sdm` builds. This gives
-the same predictions as `sdm` (verified in stage 05) at a fraction of the run
-time. `model_engine = "sdm"` uses `sdm` itself.
+Other analytical stages require explicit authorisation through `CHAMOIS_ALLOW_RECOMPUTE=TRUE`.
 
-Every random step has a fixed seed, listed in `config/parameters.R`:
-background (42), folds (42), RF (42 + fold), background replicates
-(1043–1047), permutations (3000 + 100·fold + 10·predictor + repetition;
-8000 + 100·fold + repetition), marginal profiles (42), GAM checks
-(42 + model index; 100 + case). Long stages save each model's predictions
-under `outputs/models/`, so an interrupted run resumes where it stopped.
+Any new analytical execution should be conducted in a separate working copy. Existing cached objects must not be interpreted as evidence of a newly executed model fit.
+
+A fully independent recomputation requires the original inputs, the documented software environment, appropriate run options and fresh analytical output directories.
 
 ## Inputs and outputs
 
@@ -153,27 +141,27 @@ under `outputs/models/`, so an interrupted run resumes where it stopped.
 
 ## Verification summary
 
-- Each of the 18 stages recorded its checks: **0 failures**.
-- The archived results are reproduced exactly, both from the archived models
-  and from refits: 75 benchmark models plus 290 sensitivity models, 2,145
-  permutations, marginal curves and Alpine maps.
-- The raw-to-result chain is re-executed from the archived sources: the GBIF
-  download, CHELSA monthly files, MOD44B HDF files, ESA 2010–2020 NetCDF
-  files and the native DEM mosaic. The background sample and spatial folds
-  regenerate identically.
-- 251 of 253 values printed in the thesis match at printed precision. The two
-  exceptions are rounding slips, listed in
-  [`docs/thesis_corrections.md`](docs/thesis_corrections.md).
-- Known limitation: the archived 100-m DEM file was rewritten after the
-  roughness layers were derived, so Sq is reproduced from the archived
-  elevation moments rather than from that file.
+## Verification summary
 
-Details: [`docs/verification_report.md`](docs/verification_report.md) and
-[`docs/final_assessment.md`](docs/final_assessment.md).
+The original analytical results are retained in the distributed output files.
+
+Independent recalculation of AUC from the stored held-out prediction vectors confirmed agreement with the reported metrics for all 75 benchmark evaluations and 290 supplementary evaluations.
+
+Comparisons with the original project archive also confirmed numerical agreement for the 2,100 individual permutation evaluations, 45 grouped permutation evaluations and 120 marginal response estimates.
+
+The 16 geographical prediction rasters were identical to their archived counterparts at file-checksum level.
+
+These checks establish numerical consistency between the distributed outputs and the original archived results. They do not constitute a new end-to-end reconstruction from the native environmental products.
+
+The availability and provenance of the original source files determine the extent to which the full workflow can be independently reconstructed. In particular, the available 100-m DEM differs from the version used to derive the original roughness surfaces.
+
+Further details are provided in `docs/verification_report.md`.
 
 ## Data availability
 
-The repository does not contain the original raw datasets. The analyses rely on publicly available environmental and occurrence data, together with archived intermediate files from the original project.
+The repository includes the processed modelling dataset, derived predictor rasters, archived prediction vectors, analytical tables and geographical prediction surfaces.
+
+The complete native source datasets and fitted model objects are retained separately in the original project archive. Access to these materials remains subject to the applicable source-data licences and availability.
 
 The main data sources are:
 
