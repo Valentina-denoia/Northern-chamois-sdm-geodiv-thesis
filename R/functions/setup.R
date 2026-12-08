@@ -92,6 +92,11 @@ require_packages <- function(packages) {
 .stage <- new.env()
 
 start_stage <- function(stage_id, title) {
+
+    if (!identical(stage_id, "17_thesis_consistency") &&
+      !identical(Sys.getenv("CHAMOIS_ALLOW_RECOMPUTE"), "TRUE")) {
+    stop("Analytical execution requires explicit authorisation in a separate working copy.")
+  }
   .stage$id <- stage_id
   .stage$title <- title
   .stage$checks <- list()
