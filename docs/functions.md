@@ -1,8 +1,6 @@
 # Functions and arguments
 
-This page explains every function defined in `R/functions/`, and the
-arguments of the package functions whose settings determine the results. The
-R files contain short comments only. The details are here.
+This page explains every function defined in `R/functions/`, and the arguments of the package functions whose settings determine the results. The R files contain short comments only. The details are here.
 
 ## `R/functions/setup.R`: paths, archive access and verification
 
@@ -13,10 +11,17 @@ R files contain short comments only. The details are here.
 | `translate_columns(x)` | Renames archived column names to English using `config/column_dictionary.csv`. | Works in place on a `data.table`. Columns not in the dictionary keep their names. |
 | `read_archive_table(key, ...)`, `read_archive_rds(key)`, `read_archive_file_table(path, ...)` | Read an archived CSV or RDS file and translate its column names. | `...` is passed to `data.table::fread()`, for example `colClasses`. |
 | `output_file(...)` | Builds a path inside `outputs/` and creates the parent folders. | Same arguments as `file.path()`. |
-| `cached_rds(path, compute)` | Makes long stages resumable. | If `path` exists, the stored object is returned. Otherwise `compute()` is run and its result is saved. Delete the file to force recomputation. |
-| `start_stage(stage_id, title)` | Opens a stage. | Resets the list of checks and calls `set.seed(42)`. |
+| `cached_rds(path, compute)` | Supports resumable analytical execution and reuse of stored outputs. | Returns the stored object when the specified file exists. If the file is absent, recomputation requires explicit authorisation. Reused cached objects do not constitute evidence of a newly executed analysis. |
+| `start_stage(stage_id, title)` | Initialises an analytical stage and its verification records. | Resets the list of checks and initialises the random-number generator using the configured seed. Analytical stages other than thesis consistency verification require explicit authorisation when the execution safeguard is enabled. |
 | `verify(item, expected, observed, tolerance = 0, required = TRUE, source = "", note = "")` | Records one check. | Numeric values pass when `max(abs(expected - observed)) <= tolerance`. Other values must be identical. A failing required check is recorded as `FAIL`. A failing optional check is recorded as `DIFFERENT` (a documented, expected discrepancy). |
 | `finish_stage(stop_on_failure = TRUE)` | Writes `outputs/verification/<stage>_checks.csv`. | Stops the run if any required check failed. |
+
+### Reuse of analytical outputs
+
+Existing cached objects should be retained when inspecting the original analytical results. Independent recomputation should be conducted in a separate working copy with fresh output directories and a documented software environment.
+
+The current cache mechanism identifies stored objects by their file paths. It does not establish that the input data and analytical settings associated with an existing object are identical to those of a subsequent execution.
+
 
 ## `R/functions/models.R`: fitting, prediction and evaluation
 
