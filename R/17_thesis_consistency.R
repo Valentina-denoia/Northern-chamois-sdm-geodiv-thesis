@@ -51,15 +51,22 @@ markdown <- c("# Consistency of regenerated outputs with the thesis", "",
               results[, sprintf("| %s | %s | %s | %s | %s | %s | `%s` |", id, thesis_location, description, reported,
                                 format(regenerated, digits = 8), status, source_table)])
 writeLines(markdown, output_file("verification", "thesis_consistency.md"), useBytes = TRUE)
-verify("register values with a regenerated source", nrow(results), sum(results$status != "MISSING"), required = FALSE)
+verify("Registered values with an available source",
+       nrow(results), sum(results$status != "MISSING"))
 
+verify("Mismatched registered thesis values",
+       0L, sum(results$status == "MISMATCH"))
+
+verify("Missing registered thesis values",
+       0L, sum(results$status == "MISSING"))
+                    
 # Software environment (Table B.1).
 packages <- c("sdm", "terra", "sf", "blockCV", "ecospat", "geodiv", "ranger", "mgcv", "data.table", "ggplot2")
 versions <- data.table(package = packages, version = vapply(packages, function(p) {
   if (requireNamespace(p, quietly = TRUE)) as.character(packageVersion(p)) else NA_character_
 }, character(1)))
 fwrite(rbind(data.table(package = "R", version = paste(R.version$major, R.version$minor, sep = ".")), versions),
-       output_file("tables", "table_B1_package_versions.csv"))
-writeLines(capture.output(sessionInfo()), output_file("logs", "sessionInfo.txt"))
+output_file("logs", "current_audit_package_versions.csv")
+writeLines(capture.output(sessionInfo()), output_file("logs", "current_audit_sessionInfo.txt"))
 
-finish_stage(stop_on_failure = FALSE)
+finish_stage(stop_on_failure = TRUE)
