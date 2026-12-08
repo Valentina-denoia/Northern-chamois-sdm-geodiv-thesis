@@ -1,10 +1,6 @@
 # Data sources and availability
 
-The repository contains code, configuration, small result tables and figures.
-It contains no input data. All inputs are public datasets, or products derived
-from them in the original project archive. `config/archive_index.csv` lists the
-location of each archived file. The table below gives each source as cited in
-the thesis.
+The repository contains code, configuration, small result tables and figures. It contains no input data. All inputs are public datasets, or products derived from them in the original project archive. `config/archive_index.csv` lists the location of each archived file. The table below gives each source as cited in the thesis.
 
 | Input | Source and version (as cited in the thesis) | Identifier | Used for | Archive key(s) |
 |---|---|---|---|---|
@@ -28,31 +24,25 @@ the thesis.
 
 ## Redistribution
 
-Before depositing input data with the repository (for example on Zenodo),
-check the licence of each source. GBIF downloads carry the licences of their
-constituent datasets, and the download citation must be given. Copernicus,
+Before depositing input data with the repository (for example on Zenodo), check the licence of each source. GBIF downloads carry the licences of their
+constituent datasets, and the download citation must be given. 
 
 ## Derived topographic rasters
 
-The distributed 1-km detrended Sq raster contains the second
-layer of the original two-layer raster, which represents
-roughness after removal of the local elevation trend.
+The distributed 1-km detrended Sq raster contains the second layer of the original two-layer raster, which represents roughness after removal of the local elevation trend.
 
-The 3-, 5- and 9-km detrended Sq rasters are identical to the
-corresponding archived files.
+The 3-, 5- and 9-km detrended Sq rasters are identical to the corresponding archived files.
 
-The distributed RAW and SLOPE control rasters were masked
-to the modelling domain. Differences from the archived
-surfaces within shared valid cells are attributable to
-numerical precision.
+The distributed RAW and SLOPE control rasters were masked to the modelling domain. Differences from the archived surfaces within shared valid cells are attributable to numerical precision.
 
-The archived elevation moments and modelling predictors
-are retained because the available 100-m DEM was rewritten
-after the original roughness calculations. Reconstruction
-from the current DEM does not reproduce the original
-roughness surfaces exactly.
-CHELSA, MODIS and ESA CCI products each have their own terms of use. The
-repository provides code and derived summary tables only. Depositing the
-processed modelling dataset (`Dataset_SDM_completo_12705_celle.rds`) together
-with the code would allow the modelling stages (05–17) to be reproduced
-without the raw rasters. The decision is the author's.
+The archived elevation moments and modelling predictors are retained because the available 100-m DEM was rewritten after the original roughness calculations. Reconstruction from the current DEM does not reproduce the original roughness surfaces exactly. CHELSA, MODIS and ESA CCI products each have their own terms of use. The repository provides code and derived summary tables only. Depositing the processed modelling dataset `Dataset_SDM_completo_12705_celle.rds`) together with the code would allow the modelling stages (05–17) to be reproduced without the raw rasters. The decision is the author's.
+
+### Modelling dataset and metadata
+
+The distributed modelling dataset retains the original 12,705 modelling observations, including their cell identifiers, coordinates, presence-background labels, spatial fold assignments and ten environmental predictors.
+
+Column names have been standardised to English. In the distributed dataset, stable_assignment is coded as FALSE for background observations, and unavailable country information is represented by missing values.
+
+These metadata conventions do not alter the environmental predictors, response variable or spatial partitioning used in the original modelling experiments.
+
+
