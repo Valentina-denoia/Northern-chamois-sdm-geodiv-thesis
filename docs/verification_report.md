@@ -1,113 +1,141 @@
-# Verification report
+# Computational verification and reproducibility
 
-Runs of 26 November 2026. Environment: R 4.5.2, Windows 11, package versions
-as in Table B.1 (`outputs/tables/table_B1_package_versions.csv`). Every check
-listed here is recorded with its expected value, observed value and tolerance
-in `outputs/verification/<stage>_checks.csv`. Status codes: PASS = equal
-within tolerance; DIFFERENT = a documented, expected discrepancy (optional
-check); FAIL = an unexpected discrepancy (none occurred).
+## 1. Scope of verification
 
-## 1. Summary
+The repository accompanies the MSc thesis by Valentina De Noia and provides a structured reconstruction of the analytical workflow, together with archived modelling inputs, held-out predictions, analytical tables and geographical prediction surfaces.
 
-| Stage | What was re-executed | Result |
-|---|---|---|
-| 00 Environment | Grid from the perimeter. BIO12 from the 252 CHELSA monthly precipitation clips. Elevation and slope from the native GLO-90 mosaic, with slope recomputed by `terrain()`. Tree cover from the 42 MOD44B HDF files (21 years). ESA grassland and bare fractions from the 2010–2020 NetCDF files and from the archived annual layers. Baseline stack and modelling domain. | 67 PASS, 1 DIFFERENT. Every layer equals the archived layer. 190,263 complete cells. The DIFFERENT item is the CRS metadata string of the grid (same EPSG:3035 grid; cell pattern identical). |
-| 01 Occurrences | Full screening from `occurrence.txt` | 24 PASS. Table 1 counts exact. Same representative record in all 2,705 cells. 1,880 stable cells. Table C.9 exact. 250/1,000-m threshold counts exact. |
-| 02 Roughness | Sq at 1/3/5/9 km from the archived block moments. 60 direct least-squares windows. Moments recomputed from the current DEM file. | PASS: archived surfaces reproduced (max. 3.05 × 10⁻⁵ m, single-precision storage). Direct fit = moment algebra (≤ 10⁻⁶ m). DIFFERENT: see §3.1. |
-| 03 Sampling | Background sample (seed 42) and `cv_spatial` folds | 11 PASS. Background and folds regenerated **identically**. |
-| 04 Dataset | Extraction at 12,705 cells; Spearman ρ; VIF; BIO5/BIO6 | 29 PASS. All predictor values, correlations (0.735, 0.597, 0.585, −0.618), VIFs (3.185, 3.201, 3.302, 3.316; exploratory 9.356, 7.647, 3.351, 2.396) and temperature diagnostics (ρ = −0.958, −0.938; VIF 18.1, 24.5, 13.6). |
-| 05 Benchmark | 75 archived models evaluated. 75 models refitted (direct engine; `ranger` for RF). `sdm` cross-check on scenario C. | 8 PASS. AUC and CBI from the archived models equal the archive (≤ 5.6 × 10⁻¹⁶). All 75 refits reproduce the archived held-out predictions exactly (maximum difference 0), and so do the 10 refits made with `sdm` itself. |
-| 06 GAM diagnostics | `k.check` and `concurvity` on 25 GAMs; k = 20 refits | 9 PASS. EDF, k-index and randomisation p-values identical to the archive (same seeds). 170 terms, 11 flagged. k = 20 results exact. |
-| 07 CV diagnostics | Nearest-presence distances; `cv_summary` MESS; `cv_spatial_autocor` | 7 PASS. Fold medians, the 357 and 820 cells within 5/10 km, MESS percentages (3.4, 1.4, 0.5, 0.4, 0.2) and autocorrelation ranges (29.08–122.39 km, median 69.99 km). |
-| 08 Stable presences | 30 models evaluated and refitted | 6 PASS. Refitted predictions identical (maximum difference 0). |
-| 09 10-km exclusion | Training removals; 20 models evaluated and refitted | 6 PASS. Removals 973, 710, 831, 659 and 1,040 (mean 842.6). Refits identical. |
-| 10 Topographic controls | RAW and SLOPE rasters; 30 models refitted | 13 PASS, 2 DIFFERENT. RAW and SLOPE rasters and their values at the 12,705 cells equal the archive. Descriptor means, medians and ρ (0.712, 0.803, 0.887) match. RAW and SLOPE AUC equal the archive (≤ 5.6 × 10⁻¹⁶). The two DIFFERENT checks compare against the current DEM file (§3.1): the 100-m slope recomputed from it differs from the archived 100-m slope by up to 35.3° (maximum over the grid; the cells were not investigated), and direct RAW windows by up to 0.13 m. The archived 3-km SLOPE layer was built from the archived 1-km block-mean layer, which the 100-m slope reproduces to 2 × 10⁻⁶°. |
-| 11 Background replicates | Five samples (seeds 1043–1047) and folds regenerated; 150 models refitted | 19 PASS. Samples and fold assignments identical. AUC equal to the archive. |
-| 12 Partitions | 70/120-km partitions; 60 models refitted | 5 PASS. Both partitions regenerated identically. AUC equal to the archive. 40 of 45 comparisons positive. |
-| 13 Permutation importance | 2,100 individual + 45 grouped permutations | 5 PASS. Every effect equal to the archive (tolerance 10⁻¹²). Repetitions 1–3 equal the earlier three-repetition file. |
-| 14 Marginal responses | Full-data scenario-C models refitted; 400 × 40 profiles | 3 PASS. Curves equal to the archived curves (tolerance 10⁻⁸). |
-| 15 Maps | Six full-data maps refitted and projected; C − A; Figure 10 limit; RF fold maps, mean and SD; group summaries | 18 PASS. All six maps equal the archived maps (maximum difference 0). Table 8 statistics, the Figure 10 limit (0.173473; 5,708 of 570,789 values beyond), the RF fold maps and SD, and the group and departure summaries all equal the archive. |
-| 16 Figures | Figures 4–11 drawn | 8 PASS (files written). See `docs/figures.md`. |
-| 17 Consistency | 253 registered thesis values compared at printed precision | 251 MATCH, 2 MISMATCH. Both mismatches are rounding slips in the thesis text: 20.13 % should be 20.12 %, and 0.00015 should be 0.00014. See `docs/thesis_corrections.md` items 3 and 19. |
+The verification framework distinguishes between numerical checks against archived results, recalculation from stored predictions, reuse of intermediate analytical products and independent recomputation from source data.
 
-## 2. Model refits
+Agreement with archived results establishes numerical consistency at the assessed checkpoints. It does not, by itself, demonstrate complete reconstruction from the native environmental products.
 
-| Analysis | Models | Engine | Result |
-|---|---|---|---|
-| Benchmark | 75 | Direct GLM/GAM, `ranger` RF; `sdm` for 10 GLM/GAM of scenario C | Exact (maximum prediction difference 0) |
-| Stable presences | 30 | Direct, `ranger` | Exact |
-| 10-km exclusion | 20 | Direct | Exact |
-| Topographic controls | 30 | Direct, `ranger` | AUC equal to the archive |
-| Background replicates | 150 | Direct, `ranger` | AUC equal to the archive |
-| Partitions | 60 | Direct, `ranger` | AUC equal to the archive |
-| Full-data maps | 6 | Direct, `ranger` | Maps equal to the archive |
+## 2. Historical stage-level verification
 
-The "direct" engine fits `glm(binomial)` and
-`mgcv::gam(binomial, s(x, k = -1, bs = "tp"), GCV.Cp)`, which is the
-specification stored in the archived `sdm` models. Through `sdm`, a GAM refit
-took several minutes, against about 30 s directly. The same estimator is
-used, and stage 05 shows that both engines give identical predictions.
+The archive-based verification conducted on 26 November 2026 completed all 18 analytical stages without blocking failures.
 
-Run times on the test laptop (8 cores, several stages in parallel): stages
-00–04 about 5 min; benchmark about 23 min, including the slow `sdm`
-cross-check; sensitivity stages 5–30 min each; permutations about 21 min;
-maps about 10 min.
+The following counts describe the historical verification files preserved in the repository snapshot examined on 7 December 2026.
 
-## 3. Discrepancies and their explanation
+| Stage | PASS | DIFFERENT |
+|---|---:|---:|
+| 00 Environmental predictors | 21 | 1 |
+| 01 Occurrence screening | 24 | 0 |
+| 02 Multiscale roughness | 13 | 1 |
+| 03 Sampling and spatial folds | 11 | 0 |
+| 04 Modelling dataset and collinearity | 29 | 0 |
+| 05 Benchmark models | 4 | 0 |
+| 06 GAM diagnostics | 9 | 0 |
+| 07 Cross-validation diagnostics | 7 | 0 |
+| 08 Stable presences | 5 | 0 |
+| 09 Geographical exclusion buffer | 5 | 0 |
+| 10 Topographic controls | 13 | 2 |
+| 11 Background replicates | 19 | 0 |
+| 12 Alternative spatial partitions | 5 | 0 |
+| 13 Permutation importance | 5 | 0 |
+| 14 Marginal responses | 3 | 0 |
+| 15 Geographical predictions | 18 | 0 |
+| 16 Figures | 8 | 0 |
+| 17 Thesis consistency | 1 | 0 |
+| Total | 200 | 4 |
 
-### 3.1 The archived 100-m DEM file is not the file used for Sq
+These counts represent the historical snapshot rather than a new execution of the complete workflow.
 
-- `DEM_100m_EPSG3035_Alpi_bbox.tif` has the timestamp 22 November 2026 02:05.
-  The block moments and the 3/5/9-km Sq rasters have the timestamp
-  15 November 2026. The topographic direct checks, which reproduced the RAW
-  descriptor to 4 × 10⁻¹¹ m, have the timestamp 22 November 2026 01:52, that
-  is, before the DEM was rewritten.
-- Sq recomputed from the archived moments reproduces the archived Sq. Direct
-  plane fits on the *current* DEM file differ from the archived Sq by up to
-  0.17 m in the 60 sampled windows. Moments recomputed from the current file
-  give Sq that differs at the 12,705 modelling cells by 0.03–0.08 m on
-  average, and by at most 1.42 m (1 km), 0.42 m (3 km), 0.28 m (5 km) and
-  0.17 m (9 km). The Spearman ρ with the archived values is ≥ 0.99999
-  (`outputs/verification/roughness_current_dem_differences.csv`).
-- The 1-km elevation and slope predictors are unaffected: they are rebuilt
-  exactly from the native mosaic.
-- **Consequence:** the modelling inputs, and therefore all results, are
-  unaffected. A full rebuild of Sq from the raw DEM would not reproduce the
-  archived Sq exactly unless the 15 November DEM is restored. **Recommendation:**
-  restore that DEM from a backup if one exists. Otherwise, document the
-  difference (done in the revised Appendix A.2).
+The current stage-level records are available in `outputs/verification/`.
 
-### 3.2 Archived full-data models fitted by `sdm`
 
-`glm`/`gam` objects that `sdm` fitted without a test set store placeholder call
-arguments (for example `..5`). `predict()` cannot evaluate these outside
-`sdm`. The repository therefore predicts GLMs from their coefficients
-(`plogis(X·β)`, mathematically identical) and removes the placeholders before
-`predict.gam()` (the models have no offsets). `tests/test_appendix_listings.R`
-uses this path on the archived full-data models and reproduces the archived
-marginal curves to 5 × 10⁻¹⁶.
+## 3. Comparison with the original project archive
 
-### 3.3 Code in Appendix A that would not run
+The subsequent repository audit compared distributed analytical outputs with the original project archive.
 
-The listings called undefined helpers, contained Italian column names and
-paths, and Listing A.1 used `extract(..., ID = FALSE)` on a coordinate matrix,
-which stops under terra 1.9-50. All of these are corrected in the revised
-appendix. The nine revised listings parse. A.1, A.3, A.4, A.6 and A.9 were
-executed (`outputs/verification/appendix_listings_test.csv`): A.1 regenerates
-the archived design identically and A.6 the archived curves.
+The following results were established:
 
-## 4. Final status
+- All 75 benchmark AUC values were independently recalculated from stored held-out prediction vectors and agreed with the archived metrics to numerical precision.
+- All 290 supplementary AUC evaluations agreed with their corresponding archived results.
+- The 2,100 individual permutation evaluations and 45 grouped permutation evaluations agreed with the original result tables.
+- All 120 marginal response estimates agreed with the archived numerical results.
+- The 16 geographical prediction and variability rasters were identical to their archived counterparts at file-checksum level.
+- Cell identifiers, coordinates, presence-background labels, spatial fold assignments and all ten environmental predictors agreed between the original and distributed modelling datasets.
+- All 25 distributed GeoTIFF files used a coordinate reference system semantically equivalent to EPSG:3035 and a modelling resolution of 1 km.
+- All 48 R scripts passed the syntax check conducted during the repository revision.
 
-- 18 stage check files: **0 FAIL**. The DIFFERENT items are: the grid's CRS
-  metadata string (one item), and four comparisons against the rewritten
-  100-m DEM file (§3.1).
-- Revised Appendix A: the nine listings parse, and five were executed with
-  results equal to the archive (`appendix_listings_test.csv`). The Word file
-  was opened by Microsoft Word through automation and reported 27 pages. The
-  export to PDF for visual inspection did not complete in this environment, so
-  the layout was not inspected visually.
-- Not re-executed: the download and clipping of the global CHELSA files and the
-  mosaicking of the GLO-90 tiles (their sources are not archived); ESA layers
-  for 2000–2009 (NetCDF not archived); the descriptive QA statistics of
-  Tables C.10–C.13 (taken from the archive); the exploratory USE analysis
-  (not part of the thesis).
+These comparisons did not involve additional model fitting.
+
+## 4. Consistency with registered thesis values
+
+The historical numerical register initially returned 251 matches, two mismatches and no missing values among 253 entries.
+
+The mismatches concerned the percentage of fold-1 test presences within 10 km of a training presence and the mean absolute prediction change under the expanded GAM specification.
+
+The registered values were subsequently reconciled with the revised thesis:
+
+- Fold-1 geographical distance diagnostic: 20.12%.
+- Mean absolute GAM prediction change: 0.00014.
+
+The consistency stage executed on 8 December 2026 returned:
+
+| Status | Number |
+|---|---:|
+| MATCH | 253 |
+| MISMATCH | 0 |
+| MISSING | 0 |
+
+The complete value-level comparison is available in `outputs/verification/thesis_consistency.csv`.
+
+The register covers the numerical quantities explicitly listed in `config/thesis_reported_values.csv`.
+
+## 5. Documented technical discrepancies
+
+Four comparisons in the historical stage-level verification were marked DIFFERENT.
+
+| Comparison | Historical result |
+|---|---|
+| Generated and archived grid CRS definitions | FALSE |
+| Direct detrended Sq from the current DEM | Maximum difference: 0.166255595 m |
+| Fine-resolution slope from the current DEM | Maximum difference: 35.30684662 degrees |
+| Direct RAW from the current DEM | Maximum difference: 0.1326478422 m |
+
+### Coordinate reference system
+
+The historical CRS comparison returned FALSE despite agreement in grid geometry and cell membership.
+
+Subsequent semantic CRS comparisons confirmed that the 25 distributed GeoTIFF files used EPSG:3035.
+
+The original stage-level record is retained for transparency. 
+
+### Historical and current elevation surfaces
+
+The verification records indicate that the archived 100-m DEM was rewritten on 22 November 2026, following the original  roughness calculations of 15 November 2026.
+
+Direct calculations from the available DEM do not reproduce the original roughness surfaces exactly.
+
+The archived elevation moments and modelling predictors are therefore retained. Recovery of the historical DEM would be required for exact reconstruction of the original topographic calculations from the elevation surface.
+
+The maximum slope discrepancy concerns the 100-m slope surface, rather than the aggregated 3-km neighbourhood mean-slope predictor.
+
+## 6. Environmental data quality
+
+The original environmental quality diagnostics supporting Tables C.10-C.13 are preserved in `outputs/data_quality/`.
+
+The distributed diagnostic files were recovered from the original project archive. Their provenance and checksums are recorded in `outputs/data_quality/provenance.csv`.
+
+The audits address environmental domain completeness, raster-to-dataset consistency, land-cover precision, annual reconstruction of land-cover fractions and MOD44B and ESA source-quality indicators.
+
+## 7. Appendix A and computational environment
+
+All nine revised Appendix A listings passed syntax checks.
+
+Selected listings were evaluated against archived outputs. Listing A.3 was tested at the function-definition level, without executing the model-refitting procedure.
+
+Detailed listing-specific results are available in `outputs/verification/appendix_listings_test.csv`.
+
+Table B.1 documents the software environment of the November 2026 audit. Subsequent verification environments should be recorded separately from this historical record.
+
+## 8. Reproducibility and source availability
+
+The distributed analytical outputs can be inspected without refitting the models.
+
+Execution of the reconstructed workflow requires the relevant source files and archived intermediate products listed in `config/archive_index.csv`.
+
+Complete reconstruction from native environmental products remains conditional on source availability and provenance.
+
+The original global CHELSA files and individual GLO-90 tiles are not retained in the examined archive. The ESA NetCDF files for 2000-2009 are unavailable, although the corresponding annual processed layers are retained.
+
+The repository therefore documents the numerical consistency of the original analyses without claiming independent end-to-end reproduction of every analytical operation.
