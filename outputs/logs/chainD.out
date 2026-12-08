@@ -1,7 +1,0 @@
-[02:37:42] STAGE 12_spatial_partitions - Sensitivity: alternative spatial partitions
-[02:37:47]   PASS      BLOCK_070km folds regenerated identically
-[02:43:08]   BLOCK_070km completed
-[02:43:12]   PASS      BLOCK_120km folds regenerated identically
-[02:49:13]   BLOCK_120km completed
-[02:49:13]   PASS      models evaluated
-[02:49:13]   PASS      AUC equals archived AUC (scenario A and C)
