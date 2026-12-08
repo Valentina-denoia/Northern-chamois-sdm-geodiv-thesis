@@ -51,7 +51,7 @@ for (i in seq_along(PARAMS$background_replicate_seeds)) {
          TRUE, length(intersect(background_ids, model_data[presence == 0L, cell_id])) < PARAMS$n_background)
   results[[i]] <- run_fold_experiment(replicate_id, replicate_data, SCENARIOS[c("A_Baseline", "C_3km")],
                                       ALGORITHMS, output_file("models", "sensitivity_background"),
-                                      refit = TRUE)
+                                      refit = RUN_OPTIONS$refit_sensitivity_models)
   log_message("  ", replicate_id, " completed")
 }
 results <- rbindlist(results)
