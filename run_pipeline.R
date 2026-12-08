@@ -34,9 +34,21 @@ if (!file.exists(file.path("config", "parameters.R"))) {
   stop("Run this script from the repository root (the folder containing config/ and R/).")
 }
 requested <- commandArgs(trailingOnly = TRUE)
-selected <- if (length(requested) == 0L) names(stages) else sprintf("%02d", as.integer(requested))
-unknown <- setdiff(selected, names(stages))
-if (length(unknown) > 0L) stop("Unknown stage(s): ", paste(unknown, collapse = ", "))
+
+if (length(requested) == 0L) {
+  stop("Specify the stages explicitly. Use stage 17 for thesis consistency checks.")
+}
+
+if (!all(grepl("^(0?[0-9]|1[0-7])$", requested))) {
+  stop("Invalid stage number. Select stages between 00 and 17.")
+}
+
+selected <- unique(sprintf("%02d", as.integer(requested)))
+
+if (any(selected != "17") &&
+    !identical(Sys.getenv("CHAMOIS_ALLOW_RECOMPUTE"), "TRUE")) {
+  stop("Analytical execution is disabled by default. Use a separate working copy and explicitly enable recomputation.")
+}
 
 dir.create(file.path("outputs", "logs"), recursive = TRUE, showWarnings = FALSE)
 timings <- data.frame(stage = character(), script = character(), minutes = numeric())
@@ -47,5 +59,11 @@ for (id in selected) {
   sys.source(stages[[id]], envir = new.env(parent = globalenv()), chdir = FALSE)
   timings[nrow(timings) + 1L, ] <- list(id, stages[[id]], as.numeric(difftime(Sys.time(), started, units = "mins")))
 }
-write.csv(timings, file.path("outputs", "logs", "pipeline_timings.csv"), row.names = FALSE)
+timing_file <- paste0(
+  "pipeline_timings_",
+  format(Sys.time(), "%Y%m%d_%H%M%S"),
+  ".csv"
+)
+
+write.csv(timings, file.path("outputs", "logs", timing_file), row.names = FALSE)
 message("\nCompleted stages: ", paste(selected, collapse = " "))
