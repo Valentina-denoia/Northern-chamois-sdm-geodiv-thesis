@@ -14,7 +14,6 @@ RUN_OPTIONS <- list(
   refit_benchmark_models = FALSE,
   refit_sensitivity_models = FALSE,
   recompute_permutations = FALSE,
-  recompute_marginal_responses = FALSE,
   refit_full_data_models = FALSE,
   recompute_prediction_maps = FALSE
 )
