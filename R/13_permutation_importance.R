@@ -55,6 +55,13 @@ compute_permutations <- function() {
   list(individual = rbindlist(individual), grouped = rbindlist(grouped))
 }
 
+permutation_provenance <- if (!RUN_OPTIONS$recompute_permutations) {
+  "REUSED_FROM_ARCHIVE"
+} else if (file.exists(cache_file)) {
+  "REUSED_FROM_CACHE"
+} else {
+  "RECOMPUTED"
+}
 permutations <- if (RUN_OPTIONS$recompute_permutations) cached_rds(cache_file, compute_permutations) else {
   list(individual = read_archive_table("importance_20rep")[, .(algorithm, fold, predictor, repetition, delta_auc)],
        grouped = read_archive_table("importance_grouped"))
@@ -68,8 +75,10 @@ archived_20 <- read_archive_table("importance_20rep")
 check <- merge(individual, archived_20[, .(algorithm, fold, predictor, repetition, archived = delta_auc)],
                by = c("algorithm", "fold", "predictor", "repetition"))
 verify("individual permutations", 2100L, nrow(individual))
-verify("individual permutation effects equal archived values", 0, max(abs(check$delta_auc - check$archived)),
-       tolerance = 1e-12)
+verify("Individual permutation effects agree with archived values", 0,
+       max(abs(check$delta_auc - check$archived)),
+       tolerance = 1e-12,
+       note = permutation_provenance)
 archived_3 <- read_archive_table("importance_3rep")
 check_3 <- merge(individual, archived_3[, .(algorithm, fold, predictor, repetition, archived = delta_auc)],
                  by = c("algorithm", "fold", "predictor", "repetition"))
@@ -79,8 +88,10 @@ archived_grouped <- read_archive_table("importance_grouped")
 check_g <- merge(grouped, archived_grouped[, .(algorithm, fold, repetition, archived = delta_auc_group)],
                  by = c("algorithm", "fold", "repetition"))
 verify("grouped permutations", 45L, nrow(grouped))
-verify("grouped permutation effects equal archived values", 0, max(abs(check_g$delta_auc_group - check_g$archived)),
-       tolerance = 1e-12)
+verify("Grouped permutation effects agree with archived values", 0,
+       max(abs(check_g$delta_auc_group - check_g$archived)),
+       tolerance = 1e-12,
+       note = permutation_provenance)
 
 fold_means <- individual[, .(fold_importance = mean(delta_auc)), by = .(algorithm, predictor, fold)]
 importance <- fold_means[, .(mean_importance = mean(fold_importance), sd_between_folds = sd(fold_importance)),
