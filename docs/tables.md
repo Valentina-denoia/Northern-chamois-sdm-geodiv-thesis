@@ -35,7 +35,7 @@ Their provenance and file checksums are documented in
 | Table C.7 | Background replicates | `R/11_sensitivity_background_replicates.R` | `table_C7_background_replicates.csv`, `sensitivity_background_replicate_means.csv` | Seeds 1043–1047 |
 | Table C.8 | 70-, 100- and 120-km partitions | `R/12_sensitivity_spatial_partitions.R` | `table_C8_spatial_partitions.csv` | Seed 42 |
 | Table C.9 | GBIF records by country | `R/01_occurrence_screening.R` | `table_C9_gbif_countries.csv` | — |
-| Tables C.10–C.13 | Environmental domain, MOD44B quality, ESA transitions | Archived read-only audits (`55_final_data_quality`). Stage 00 rebuilds the underlying layers |outputs/data_quality/ | — |
+| Tables C.10–C.13 | Environmental domain, MOD44B quality, ESA transitions | Archived read-only audits (`55_final_data_quality`). Stage 00 rebuilds the underlying layers | `outputs/data_quality/` | — |
 
 Tables C.10–C.13 report quality diagnostics computed in the original project.
 Stage 00 re-executes the processing those tables describe: MOD44B from the HDF
