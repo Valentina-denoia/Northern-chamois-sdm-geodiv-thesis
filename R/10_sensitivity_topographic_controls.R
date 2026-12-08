@@ -105,7 +105,7 @@ verify("direct RAW on the current DEM file equals RAW raster (maximum, m)", 0,
 # ---- Models ----------------------------------------------------------------------
 results <- run_fold_experiment("topographic", model_data, TOPOGRAPHIC_CONTROL_SCENARIOS, ALGORITHMS,
                                output_file("models", "sensitivity_topographic"),
-                               refit = TRUE)
+                               refit = RUN_OPTIONS$refit_sensitivity_models)
 results[, auc := auc_refitted]
 benchmark <- fread(output_file("tables", "benchmark_metrics_75.csv"))[scenario %in% c("A_Baseline", "C_3km")]
 all_auc <- rbind(benchmark[, .(algorithm, scenario, fold, auc)], results[, .(algorithm, scenario, fold, auc)])
