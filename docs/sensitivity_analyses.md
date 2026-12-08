@@ -2,7 +2,7 @@
 
 Five sensitivity analyses test whether the paired improvement of scenario C
 (Sq at 3 km) over the baseline A depends on design choices. Each analysis has
-its own script, cached models, fold-wise output table and summary table. In
+its own script, archived predictions, fold-wise output table and summary table. In
 every analysis the archived values are compared with refitted values; the
 comparison is recorded in `outputs/verification/<stage>_checks.csv`.
 
