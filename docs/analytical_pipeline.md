@@ -1,10 +1,6 @@
 # Analytical pipeline
 
-This page describes the workflow as it was carried out for the thesis, stage
-by stage. It gives the inputs, the operations and the outputs of each stage,
-and the script that reproduces it. Verification results are reported in
-`docs/verification_report.md`. Each run also writes them to
-`outputs/verification/<stage>_checks.csv`.
+This page describes the workflow as it was carried out for the thesis, stage by stage. It gives the inputs, the operations and the outputs of each stage, and the script that reproduces it. Verification results are reported in `docs/verification_report.md`. Each run also writes them to `outputs/verification/<stage>_checks.csv`.
 
 ## Workflow diagram
 
@@ -73,16 +69,11 @@ flowchart TD
 
 ## Decisions recorded in the code (from the thesis, not introduced here)
 
-- AUC is computed from ranks. It measures discrimination between presences and
-  background cells, not between presences and confirmed absences.
-- The archived fold assignment is the reference for every model. Stage 03
-  regenerates it to show that the design can be reproduced.
-- The 10-km exclusion analysis covers GLM and GAM only, as stated in Appendix
-  A.7.
-- Permutation importance is computed within held-out folds. Fold means, not
-  individual permutations, are the units summarised.
-- Full-data models are used only for maps and marginal responses, never for
-  evaluation.
+- AUC is computed from ranks. It measures discrimination between presences and background cells, not between presences and confirmed absences.
+- The archived fold assignment is the reference for every model. Stage 03 regenerates it to show that the design can be reproduced.
+- The 10-km exclusion analysis covers GLM and GAM only, as stated in Appendix A.7.
+- Permutation importance is computed within held-out folds. Fold means, not individual permutations, are the units summarised.
+- Full-data models are used only for maps and marginal responses, never for evaluation.
 
 ## What cannot be reproduced from the archive
 
