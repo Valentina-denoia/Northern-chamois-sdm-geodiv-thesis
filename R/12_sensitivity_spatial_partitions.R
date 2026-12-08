@@ -39,7 +39,8 @@ for (size_km in PARAMS$alternative_block_sizes_km) {
                                                   background = sum(presence == 0L)), by = fold][order(fold)]
   results[[experiment]] <- run_fold_experiment(experiment, partition_data, SCENARIOS[c("A_Baseline", "C_3km")],
                                                ALGORITHMS, output_file("models", "sensitivity_partitions"),
-                                               refit = TRUE)
+                                               refit = RUN_OPTIONS$refit_sensitivity_models
+                                          )
   log_message("  ", experiment, " completed")
 }
 results <- rbindlist(results)
